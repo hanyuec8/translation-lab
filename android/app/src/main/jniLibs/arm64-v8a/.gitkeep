@@ -1,0 +1,1 @@
+# Keep arm64-v8a jniLibs directory tracked; built .so binaries are gitignored.
