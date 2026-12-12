@@ -195,6 +195,9 @@ class PipelineService {
   final LinkedHashMap<String, LabPageReport> _pageCache = LinkedHashMap();
   final Map<String, ({Future<LabPageReport> future, LlamaRequestPriority priority})> _inFlight = {};
   Future<void> _activeForeground = Future.value();
+  Future<void> _activePrefetchCpuOp = Future.value();
+  int _prefetchEpoch = 0;
+  int _activeForegroundCount = 0;
 
   String _makeCacheKey(String language, String cacheKey) => '$language::$cacheKey';
 
@@ -202,7 +205,30 @@ class PipelineService {
       _pageCache.containsKey(_makeCacheKey(language, cacheKey));
 
   void clearCache() {
+    _prefetchEpoch++;
     _pageCache.clear();
+  }
+
+  void _throwIfPrefetchStale(int? prefetchEpoch) {
+    if (prefetchEpoch != null &&
+        (prefetchEpoch != _prefetchEpoch || _activeForegroundCount > 0)) {
+      throw const PrefetchPreemptedException();
+    }
+  }
+
+  Future<T> _runTrackedCpuOp<T>(
+    int? prefetchEpoch,
+    Future<T> Function() action,
+  ) async {
+    _throwIfPrefetchStale(prefetchEpoch);
+    if (prefetchEpoch == null) {
+      return action();
+    }
+    final f = action();
+    _activePrefetchCpuOp = f.then((_) {}, onError: (_) {});
+    final res = await f;
+    _throwIfPrefetchStale(prefetchEpoch);
+    return res;
   }
 
   static String _normalizeEnglishMangaOcr(String raw) {
@@ -283,21 +309,27 @@ class PipelineService {
     required String cacheKey,
   }) async {
     final fullKey = _makeCacheKey(language, cacheKey);
-    if (_pageCache.containsKey(fullKey) || _inFlight.containsKey(fullKey)) {
+    if (_activeForegroundCount > 0 ||
+        _pageCache.containsKey(fullKey) ||
+        _inFlight.containsKey(fullKey)) {
       return;
     }
     try {
       await _activeForeground;
     } catch (_) {}
-    if (_pageCache.containsKey(fullKey) || _inFlight.containsKey(fullKey)) {
+    if (_activeForegroundCount > 0 ||
+        _pageCache.containsKey(fullKey) ||
+        _inFlight.containsKey(fullKey)) {
       return;
     }
+    final epoch = _prefetchEpoch;
     try {
       await _processBytesUncachedDeduped(
         imageBytes: imageBytes,
         language: language,
         fullKey: fullKey,
         priority: LlamaRequestPriority.prefetch,
+        prefetchEpoch: epoch,
       );
     } catch (_) {}
   }
@@ -309,13 +341,18 @@ class PipelineService {
     bool forceRefresh = false,
     void Function(LabPageReport partialReport)? onProgress,
   }) {
+    // 포그라운드 진입 즉시 진행 중인 백그라운드 프리패치를 무효화해 ORT/CPU 경합 차단
+    _prefetchEpoch++;
     if (cacheKey == null) {
+      _activeForegroundCount++;
       final f = _runPipeline(
         imageBytes: imageBytes,
         language: language,
         priority: LlamaRequestPriority.foreground,
         onProgress: onProgress,
-      );
+      ).whenComplete(() {
+        _activeForegroundCount = math.max(0, _activeForegroundCount - 1);
+      });
       _activeForeground = f.then((_) {}, onError: (_) {});
       return f;
     }
@@ -329,13 +366,16 @@ class PipelineService {
     } else {
       _pageCache.remove(fullKey);
     }
+    _activeForegroundCount++;
     final future = _processBytesUncachedDeduped(
       imageBytes: imageBytes,
       language: language,
       fullKey: fullKey,
       priority: LlamaRequestPriority.foreground,
       onProgress: onProgress,
-    );
+    ).whenComplete(() {
+      _activeForegroundCount = math.max(0, _activeForegroundCount - 1);
+    });
     _activeForeground = future.then((_) {}, onError: (_) {});
     return future;
   }
@@ -345,6 +385,7 @@ class PipelineService {
     required String language,
     required String fullKey,
     required LlamaRequestPriority priority,
+    int? prefetchEpoch,
     void Function(LabPageReport partialReport)? onProgress,
   }) {
     final existing = _inFlight[fullKey];
@@ -361,6 +402,7 @@ class PipelineService {
       imageBytes: imageBytes,
       language: language,
       priority: priority,
+      prefetchEpoch: prefetchEpoch,
       onProgress: onProgress,
     ).then((report) {
       _pageCache.remove(fullKey);
@@ -382,8 +424,16 @@ class PipelineService {
     required Uint8List imageBytes,
     required String language,
     LlamaRequestPriority priority = LlamaRequestPriority.foreground,
+    int? prefetchEpoch,
     void Function(LabPageReport partialReport)? onProgress,
   }) async {
+    _throwIfPrefetchStale(prefetchEpoch);
+    if (priority == LlamaRequestPriority.foreground) {
+      // 직전 백그라운드 프리패치의 진행 중 단일 CPU/ORT 단계만 정리 대기 (중복 경합 방지)
+      try {
+        await _activePrefetchCpuOp;
+      } catch (_) {}
+    }
     final pageWatch = Stopwatch()..start();
     final useOnnxDetector = await ComicDetectorEngine.instance.isInstalled();
     late final Uint8List lumaBytes;
@@ -397,9 +447,12 @@ class PipelineService {
     Uint8List? rgb640Chw;
 
     if (useOnnxDetector) {
-      final prep = await rust_vision.preprocessForDetector(
-        bytes: imageBytes,
-        maxLongEdge: 2400,
+      final prep = await _runTrackedCpuOp(
+        prefetchEpoch,
+        () => rust_vision.preprocessForDetector(
+          bytes: imageBytes,
+          maxLongEdge: 2400,
+        ),
       );
       if (prep == null) {
         return const LabPageReport(
@@ -419,11 +472,14 @@ class PipelineService {
       preprocessMs = prep.preprocessMs;
 
       final detWatch = Stopwatch()..start();
-      final detected = await ComicDetectorEngine.instance.detect(
-        rgb640Chw: prep.rgb640Chw,
-        targetWidth: procW,
-        targetHeight: procH,
-        language: language,
+      final detected = await _runTrackedCpuOp(
+        prefetchEpoch,
+        () => ComicDetectorEngine.instance.detect(
+          rgb640Chw: prep.rgb640Chw,
+          targetWidth: procW,
+          targetHeight: procH,
+          language: language,
+        ),
       );
       detWatch.stop();
       detectMs = detWatch.elapsedMicroseconds / 1000.0;
@@ -552,6 +608,7 @@ class PipelineService {
           var streamPreempted = false;
 
           for (final waveParents in parentWaves) {
+            _throwIfPrefetchStale(prefetchEpoch);
             if (streamPreempted) break;
             final waveOcrBoxes = <rust_vision.TextBoxInput>[];
             final waveOcrParentMap = <int>[];
@@ -563,11 +620,14 @@ class PipelineService {
             }
             if (waveOcrBoxes.isEmpty) continue;
 
-            final waveTextsRaw = await MangaOcrNarEngine.instance.recognizePageBoxes(
-              lumaBytes: lumaBytes,
-              width: procW,
-              height: procH,
-              boxes: waveOcrBoxes,
+            final waveTextsRaw = await _runTrackedCpuOp(
+              prefetchEpoch,
+              () => MangaOcrNarEngine.instance.recognizePageBoxes(
+                lumaBytes: lumaBytes,
+                width: procW,
+                height: procH,
+                boxes: waveOcrBoxes,
+              ),
             );
             if (waveTextsRaw == null) continue;
 
@@ -702,11 +762,14 @@ class PipelineService {
             streamedJaEngines.add(txEngByParent[pIdx]!);
           }
         } else {
-          final narTexts = await MangaOcrNarEngine.instance.recognizePageBoxes(
-            lumaBytes: lumaBytes,
-            width: procW,
-            height: procH,
-            boxes: ocrBoxes,
+          final narTexts = await _runTrackedCpuOp(
+            prefetchEpoch,
+            () => MangaOcrNarEngine.instance.recognizePageBoxes(
+              lumaBytes: lumaBytes,
+              width: procW,
+              height: procH,
+              boxes: ocrBoxes,
+            ),
           );
           if (narTexts != null) {
             final grouped = <int, List<String>>{};
@@ -807,10 +870,13 @@ class PipelineService {
         cropRanges.add((boxIdx: i, start: start, count: lineCrops.length));
       }
 
-      final batchTexts = await PpOcrV5Engine.instance.recognizeLumaLinesBatch(
-        lines: allCrops,
-        language: language,
-        minConfidence: language == 'en' ? 0.40 : 0.55,
+      final batchTexts = await _runTrackedCpuOp(
+        prefetchEpoch,
+        () => PpOcrV5Engine.instance.recognizeLumaLinesBatch(
+          lines: allCrops,
+          language: language,
+          minConfidence: language == 'en' ? 0.40 : 0.55,
+        ),
       );
 
       for (final range in cropRanges) {

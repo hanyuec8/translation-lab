@@ -13,7 +13,7 @@ import 'model_manager_sheet.dart';
 import 'real_reader_test_page.dart';
 
 /// 패치 수정 시마다 +1 증가 (좌상단 AppBar 표시용)
-const int kLabPatchVersion = 31;
+const int kLabPatchVersion = 32;
 
 class LabHomeScreen extends StatefulWidget {
   const LabHomeScreen({super.key});
