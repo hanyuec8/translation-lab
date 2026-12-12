@@ -851,6 +851,27 @@ fn run_one_token_dummy_eval(model: &mut dyn LlamaModelInstance) -> Result<(), St
     Ok(())
 }
 
+const SMALL_CPU_MODEL_THRESHOLD_BYTES: u64 = 600 * 1024 * 1024;
+
+fn select_cpu_thread_count(avail_cores: i32, model_file_bytes: Option<u64>) -> i32 {
+    if model_file_bytes.map_or(true, |b| b < SMALL_CPU_MODEL_THRESHOLD_BYTES) {
+        avail_cores.clamp(2, 4)
+    } else {
+        avail_cores.saturating_sub(2).clamp(4, 6)
+    }
+}
+
+fn should_append_adreno_opencl(
+    pref_l: &str,
+    supports_htp: bool,
+    blacklisted: &[String],
+    candidates: &[String],
+) -> bool {
+    (pref_l == "opencl" || (supports_htp && matches!(pref_l, "auto" | "vulkan" | "htp")))
+        && !blacklisted.iter().any(|x| x.eq_ignore_ascii_case("opencl"))
+        && !candidates.iter().any(|x| x == "opencl")
+}
+
 fn load_model_with_fallback(
     loader: &dyn LlamaBackendLoader,
     model_path: &Path,
@@ -877,10 +898,7 @@ fn load_model_with_fallback(
     );
     // Vulkan이 실패하거나 미탑재된 Snapdragon 기기에서는 Adreno OpenCL 백엔드도 CPU 직전에 시도
     let pref_l = backend_pref.trim().to_ascii_lowercase();
-    if (pref_l == "auto" || pref_l == "vulkan" || pref_l == "opencl" || pref_l == "htp")
-        && !cg.blacklisted_backends.iter().any(|x| x.eq_ignore_ascii_case("opencl"))
-        && !candidates.iter().any(|x| x == "opencl")
-    {
+    if should_append_adreno_opencl(&pref_l, supports_htp, &cg.blacklisted_backends, &candidates) {
         if let Some(cpu_pos) = candidates.iter().position(|x| x == "cpu") {
             candidates.insert(cpu_pos, "opencl".to_string());
         } else {
@@ -900,7 +918,8 @@ fn load_model_with_fallback(
             .map(|n| n.get() as i32)
             .unwrap_or(4);
         let n_threads = if backend == "cpu" {
-            avail_cores.saturating_sub(2).clamp(4, 6)
+            let model_file_bytes = std::fs::metadata(model_path).ok().map(|m| m.len());
+            select_cpu_thread_count(avail_cores, model_file_bytes)
         } else {
             avail_cores.clamp(2, 4)
         };
@@ -2202,5 +2221,35 @@ mod tests {
         assert_eq!(stats.lock().unwrap().prefix_decodes.load(Ordering::Relaxed), 1);
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn test_select_cpu_thread_count_scales_by_model_size() {
+        const SMALL_MODEL: u64 = 320 * 1024 * 1024; // ~320 MiB (Qwen3 0.47B Q4_0)
+        const LARGE_MODEL: u64 = 1100 * 1024 * 1024; // ~1.1 GiB (HY-MT1.5 1.6B Q4_0)
+        assert_eq!(select_cpu_thread_count(8, Some(SMALL_MODEL)), 4);
+        assert_eq!(select_cpu_thread_count(8, Some(LARGE_MODEL)), 6);
+        assert_eq!(select_cpu_thread_count(4, Some(SMALL_MODEL)), 4);
+        assert_eq!(select_cpu_thread_count(2, Some(SMALL_MODEL)), 2);
+        assert_eq!(select_cpu_thread_count(8, None), 4);
+    }
+
+    #[test]
+    fn test_non_snapdragon_auto_skips_adreno_opencl() {
+        let base = vec!["vulkan".to_string(), "cpu".to_string()];
+        assert!(!should_append_adreno_opencl("auto", false, &[], &base));
+        assert!(should_append_adreno_opencl("auto", true, &[], &base));
+        assert!(should_append_adreno_opencl(
+            "opencl",
+            false,
+            &[],
+            &["cpu".to_string()]
+        ));
+        assert!(!should_append_adreno_opencl(
+            "auto",
+            true,
+            &["opencl".to_string()],
+            &base
+        ));
     }
 }
