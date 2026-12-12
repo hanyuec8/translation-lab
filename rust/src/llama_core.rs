@@ -992,7 +992,16 @@ fn build_prompt_spec(profile_id: &str, use_compact_prompt: bool) -> PromptSpec {
             "<｜hy_User｜>".to_string(),
             "<｜hy_Assistant｜>".to_string(),
         ];
-        if pid.contains("official_single") {
+        if pid.contains("official_single_zh") {
+            PromptSpec {
+                prefix_key: "hymt_official_single_zh_v1".to_string(),
+                prefix: "<｜hy_begin▁of▁sentence｜><｜hy_User｜>将以下文本翻译为韩语，注意只需要输出翻译后的结果，不要额外解释：\n".to_string(),
+                suffix_tail: "<｜hy_Assistant｜>".to_string(),
+                compact_delimiter: false,
+                single_line_raw: true,
+                stop_markers: hymt_stops,
+            }
+        } else if pid.contains("official_single") {
             PromptSpec {
                 prefix_key: "hymt_official_single_v1".to_string(),
                 prefix: "<｜hy_begin▁of▁sentence｜><｜hy_User｜>Translate the following segment into Korean, without additional explanation.\n\n".to_string(),

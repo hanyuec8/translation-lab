@@ -42,13 +42,13 @@ class PpOcrSpec {
 
   static const PpOcrSpec zh = PpOcrSpec(
     id: 'ppocr_v5_zh',
-    name: '중국어 전용: PP-OCRv5 Chinese ONNX',
-    sizeLabel: '84.5 MB',
+    name: '중국어 전용: PP-OCRv5 Mobile ZH ONNX',
+    sizeLabel: '15.9 MB',
     modelUrl:
-        'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/chinese/rec.onnx',
+        'https://huggingface.co/breezedeus/cnocr-ppocr-ch_PP-OCRv5/resolve/main/ch_PP-OCRv5_rec_infer.onnx',
     dictUrl:
         'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/chinese/dict.txt',
-    modelFilename: 'ppocr_v5_zh_rec.onnx',
+    modelFilename: 'ppocr_v5_zh_mobile_rec.onnx',
     dictFilename: 'ppocr_v5_zh_dict.txt',
   );
 
@@ -120,6 +120,12 @@ class PpOcrV5Engine {
       await sink.close();
       if (await target.exists()) await target.delete();
       await tmp.rename(target.path);
+      if (spec.id == 'ppocr_v5_zh') {
+        final legacyServer = File('${dir.path}/ppocr_v5_zh_rec.onnx');
+        if (await legacyServer.exists()) {
+          await legacyServer.delete();
+        }
+      }
     } finally {
       client.close();
       if (await tmp.exists()) await tmp.delete();

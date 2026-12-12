@@ -857,13 +857,33 @@ class PipelineService {
           List<String>? nmtOut;
           var usedEngineLabel = 'NLLB-200 INT8 (Rust)';
 
-          if (language == 'en' && await QwenEnKoNmtEngine.instance.isInstalled()) {
+          // 1순위: HY-MT1.5 1.6B (Tier 1) — CJK+EN 다국어(en2ko / zh2ko) 지원
+          if ((language == 'en' || language == 'zh') &&
+              await LlamaJaKoEngine.instance.isTierInstalled(LlamaTier.tier1)) {
+            final llamaResp = await LlamaJaKoEngine.instance.translateBatch(
+              needNmtTexts,
+              priority: priority,
+              preferredTier: LlamaTier.tier1,
+              profileIdOverride: language == 'zh'
+                  ? 'hymt_official_single_zh'
+                  : 'hymt_official_single',
+            );
+            if (llamaResp != null &&
+                llamaResp.translations.length == needNmtTexts.length) {
+              nmtOut = llamaResp.translations;
+              totalRecoveredCount += llamaResp.recoveredIndices.length;
+              usedEngineLabel =
+                  'HY-MT1.5 1.6B (${llamaResp.activeBackend.toUpperCase()})';
+            }
+          }
+
+          if (nmtOut == null && language == 'en' && await QwenEnKoNmtEngine.instance.isInstalled()) {
             nmtOut = await QwenEnKoNmtEngine.instance.translateBatch(needNmtTexts);
             usedEngineLabel = 'EN→KO Qwen3-0.6B Q4 (Rust)';
-          } else if (language == 'en' && await Ket5EnKoEngine.instance.isInstalled()) {
+          } else if (nmtOut == null && language == 'en' && await Ket5EnKoEngine.instance.isInstalled()) {
             nmtOut = await Ket5EnKoEngine.instance.translateBatch(needNmtTexts);
             usedEngineLabel = 'EN→KO ke-t5 Manga INT8';
-          } else if (language == 'en' && await EnKoFastNmtEngine.instance.isInstalled()) {
+          } else if (nmtOut == null && language == 'en' && await EnKoFastNmtEngine.instance.isInstalled()) {
             nmtOut = await EnKoFastNmtEngine.instance.translateBatch(needNmtTexts);
             usedEngineLabel = 'EN→KO Firefox INT8';
           }

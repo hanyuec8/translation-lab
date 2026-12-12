@@ -1801,6 +1801,7 @@ class LlamaJaKoEngine {
     List<String> lines, {
     LlamaRequestPriority priority = LlamaRequestPriority.foreground,
     LlamaTier? preferredTier,
+    String? profileIdOverride,
     int maxNewTokens = 256,
     int timeoutMs = 45000,
   }) async {
@@ -1871,7 +1872,7 @@ class LlamaJaKoEngine {
           LlamaBatchRequest(
             modelDir: info.dirPath,
             ggufFilename: manifest.ggufFilename,
-            profileId: manifest.archProfile,
+            profileId: profileIdOverride ?? manifest.archProfile,
             promptTemplateVersion: manifest.promptTemplateVersion,
             lines: chunk,
             formattedPrompt: prompt,
