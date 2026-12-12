@@ -13,7 +13,7 @@ import 'model_manager_sheet.dart';
 import 'real_reader_test_page.dart';
 
 /// 패치 수정 시마다 +1 증가 (좌상단 AppBar 표시용)
-const int kLabPatchVersion = 29;
+const int kLabPatchVersion = 30;
 
 class LabHomeScreen extends StatefulWidget {
   const LabHomeScreen({super.key});
@@ -54,6 +54,9 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
     } else if (preset == 'qwen3_cpu') {
       await llama.setTierOverride(LlamaTier.tier2);
       await llama.setBackendOverride(LlamaBackend.cpu);
+    } else if (preset == 'hy_cpu') {
+      await llama.setTierOverride(LlamaTier.tier1);
+      await llama.setBackendOverride(LlamaBackend.cpu);
     } else {
       await llama.setTierOverride(LlamaTier.tier1);
       await llama.setBackendOverride(LlamaBackend.auto);
@@ -64,6 +67,17 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
 
   Future<void> _runSample(int idx, {bool forceRefresh = false}) async {
     final sample = BenchmarkSample.all[idx];
+    if (sample.language != 'ja') {
+      if (_runtimePreset == 'qwen3_npu') {
+        _runtimePreset = 'hy_npu';
+      } else if (_runtimePreset == 'qwen3_cpu') {
+        _runtimePreset = 'hy_cpu';
+      }
+    } else if (_runtimePreset == 'hy_cpu') {
+      _runtimePreset = 'hy_npu';
+      await LlamaJaKoEngine.instance.setTierOverride(LlamaTier.tier1);
+      await LlamaJaKoEngine.instance.setBackendOverride(LlamaBackend.auto);
+    }
     final wasCached =
         !forceRefresh && PipelineService.instance.isCached(sample.language, sample.assetPath);
     if (!wasCached) {
@@ -314,19 +328,27 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                   onSelected: (_) => _applyRuntimePreset('hy_npu'),
                 ),
                 const SizedBox(width: 6),
-                ChoiceChip(
-                  label: const Text('Qwen3 (0.47B) · NPU', style: TextStyle(fontSize: 11)),
-                  selected: _runtimePreset == 'qwen3_npu',
-                  visualDensity: VisualDensity.compact,
-                  onSelected: (_) => _applyRuntimePreset('qwen3_npu'),
-                ),
-                const SizedBox(width: 6),
-                ChoiceChip(
-                  label: const Text('Qwen3 (0.47B) · CPU 전용', style: TextStyle(fontSize: 11)),
-                  selected: _runtimePreset == 'qwen3_cpu',
-                  visualDensity: VisualDensity.compact,
-                  onSelected: (_) => _applyRuntimePreset('qwen3_cpu'),
-                ),
+                if (sample.language == 'ja') ...[
+                  ChoiceChip(
+                    label: const Text('Qwen3 (0.47B) · NPU', style: TextStyle(fontSize: 11)),
+                    selected: _runtimePreset == 'qwen3_npu',
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (_) => _applyRuntimePreset('qwen3_npu'),
+                  ),
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    label: const Text('Qwen3 (0.47B) · CPU 전용', style: TextStyle(fontSize: 11)),
+                    selected: _runtimePreset == 'qwen3_cpu',
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (_) => _applyRuntimePreset('qwen3_cpu'),
+                  ),
+                ] else
+                  ChoiceChip(
+                    label: const Text('HY-MT1.5 (1.6B) · CPU 전용', style: TextStyle(fontSize: 11)),
+                    selected: _runtimePreset == 'hy_cpu',
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (_) => _applyRuntimePreset('hy_cpu'),
+                  ),
               ],
             ),
           ),

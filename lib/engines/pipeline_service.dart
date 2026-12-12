@@ -21,6 +21,7 @@ import 'onnx_nmt_engine.dart';
 import 'ppocr_v5_engine.dart';
 import 'mt5_jako_engine.dart';
 import 'qwen_enko_engine.dart';
+import 'zh_line_cropper.dart';
 
 export 'ja_fast_path.dart';
 
@@ -760,15 +761,25 @@ class PipelineService {
       final cropRanges = <({int boxIdx, int start, int count})>[];
       for (var i = 0; i < boxes.length; i++) {
         final box = boxes[i];
-        final lineCrops = rust_vision.extractHorizontalLineCropsSync(
-          lumaBytes: lumaBytes,
-          width: procW,
-          height: procH,
-          boxX: box.x,
-          boxY: box.y,
-          boxW: box.width,
-          boxH: box.height,
-        );
+        final lineCrops = language == 'zh'
+            ? ZhLineCropper.extractLineCrops(
+                lumaBytes: lumaBytes,
+                width: procW,
+                height: procH,
+                boxX: box.x,
+                boxY: box.y,
+                boxW: box.width,
+                boxH: box.height,
+              )
+            : rust_vision.extractHorizontalLineCropsSync(
+                lumaBytes: lumaBytes,
+                width: procW,
+                height: procH,
+                boxX: box.x,
+                boxY: box.y,
+                boxW: box.width,
+                boxH: box.height,
+              );
         final start = allCrops.length;
         allCrops.addAll(lineCrops);
         cropRanges.add((boxIdx: i, start: start, count: lineCrops.length));
