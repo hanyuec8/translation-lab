@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'dart:collection';
 import 'dart:io';
 import 'dart:math' as math;
@@ -8,7 +9,10 @@ import '../src/rust/api/manga_vision.dart' as rust_vision;
 import '../src/rust/api/translation.dart' as rust_tx;
 import 'comic_detector_engine.dart';
 import 'fast_nmt_engine.dart';
+import 'fastpath_dict_updater.dart';
 import 'fumeto_nmt_engine.dart';
+import 'ja_fast_path.dart';
+import 'ja_short_cache.dart';
 import 'ket5_enko_engine.dart';
 import 'llama_jako_engine.dart';
 import 'manga_ocr_engine.dart';
@@ -17,6 +21,8 @@ import 'onnx_nmt_engine.dart';
 import 'ppocr_v5_engine.dart';
 import 'mt5_jako_engine.dart';
 import 'qwen_enko_engine.dart';
+
+export 'ja_fast_path.dart';
 
 enum BubbleVisualStyle { whiteBubble, darkBubble, floatingCg }
 
@@ -1386,229 +1392,16 @@ class JaTranslationBatchOutcome {
   final List<String> translations;
   final List<String> engines;
   final int recoveredCount;
+  final int fastPathHitCount;
+  final int shortCacheHitCount;
 
   const JaTranslationBatchOutcome({
     required this.translations,
     required this.engines,
     this.recoveredCount = 0,
+    this.fastPathHitCount = 0,
+    this.shortCacheHitCount = 0,
   });
-}
-
-/// Rust Dict(0ms)와 연동해 짧은 감탄사/만화 의성어/단답 대사를 NMT 호출 전 즉시 해결하는 Dart 패스트패스
-class JaDictFastPath {
-  static const Map<String, String> _exactOrStemMap = {
-    // 웃음 및 조소
-    'ふふ': '후후',
-    'ふふっ': '후훗',
-    'ふふふ': '후후후',
-    'くす': '풋',
-    'くすっ': '풋',
-    'くすくす': '키득키득',
-    'あはは': '아하하',
-    'あははは': '아하하하',
-    'はは': '하하',
-    'ははっ': '하핫',
-    'へへ': '헤헤',
-    'へへっ': '헤헷',
-    'にやり': '씨익',
-    'ニヤリ': '씨익',
-    'にやっ': '씨익',
-    'ニヤッ': '씨익',
-
-    // 숨소리, 놀람, 고통, 감탄
-    'はっ': '헉',
-    'はぁ': '하아',
-    'はあ': '하아',
-    'ふぅ': '휴',
-    'ふう': '휴',
-    'あっ': '앗',
-    'あッ': '앗',
-    'うわ': '우와',
-    'うわっ': '우와',
-    'うわぁ': '우와아',
-    'ひっ': '히익',
-    'ひぃ': '히익',
-    'ひぃっ': '히익',
-    'ぎゃっ': '꺄악',
-    'ぎゃあ': '꺄악',
-    'ぐっ': '윽',
-    'ぐわっ': '으악',
-    'げっ': '켁',
-    'むっ': '음',
-    'むぅ': '으음',
-    'んっ': '응',
-    'んんっ': '으응',
-    'んぁ': '응아',
-    'ふぁ': '하암',
-    'ちっ': '칫',
-    'チッ': '칫',
-    'くそ': '젠장',
-    'くそっ': '젠장',
-    'しまった': '이런',
-    'やば': '큰일이다',
-    'やばっ': '큰일이다',
-    'ヤバ': '큰일이다',
-    'マジ': '진짜',
-    'マジか': '진짜냐',
-
-    // 짧은 단답 / 호칭 / 일상 반응
-    'うん': '응',
-    'うんっ': '응',
-    'ううん': '아니',
-    'いや': '아니',
-    'いえ': '아니요',
-    'はい': '네',
-    'はいっ': '네',
-    'ええ': '예',
-    'おい': '어이',
-    'おおい': '어이',
-    'おいっ': '어이',
-    'ねえ': '저기',
-    'ねぇ': '저기',
-    'あのね': '저기',
-    'その': '그게',
-    'まさか': '설마',
-    'うそ': '거짓말',
-    '嘘': '거짓말',
-    '嘘だろ': '거짓말이지',
-    '嘘でしょ': '거짓말이지',
-    'ほんと': '정말',
-    '本当': '정말',
-    'ほんとに': '정말로',
-    'なるほど': '그렇군',
-    'なるほどね': '그렇구나',
-    'そう': '그래',
-    'そうそう': '맞아 맞아',
-    'そうだ': '그래',
-    'そうなの': '그래',
-    'へえ': '헤에',
-    'へぇ': '헤에',
-    'ほお': '호오',
-    'ふーん': '흐음',
-    'やだ': '싫어',
-    'いやだ': '싫어',
-    'やめて': '그만해',
-    'やめろ': '그만둬',
-    'だめ': '안 돼',
-    'ダメ': '안 돼',
-    '無理': '무리야',
-    'むり': '무리야',
-    '助けて': '살려줘',
-    'お願い': '부탁해',
-    'おねがい': '부탁해',
-    'おはよう': '안녕',
-    'おやすみ': '잘 자',
-    'ただいま': '다녀왔어',
-    'おかえり': '어서 와',
-    'バイバイ': '바이바이',
-    'じゃあね': '그럼 이만',
-    'またね': '또 봐',
-    'わかった': '알겠어',
-    'わかりました': '알겠습니다',
-
-    // 만화 의성어 / 의태어 (SFX)
-    'ドキ': '두근',
-    'ドキッ': '두근',
-    'ドキドキ': '두근두근',
-    'ビク': '움찔',
-    'ビクッ': '움찔',
-    'ビクン': '움찔',
-    'ブル': '부들',
-    'ブルッ': '부들',
-    'プルプル': '부들부들',
-    'ガタ': '덜컹',
-    'ガタッ': '덜컹',
-    'ガタン': '덜컹',
-    'バン': '쾅',
-    'バタン': '쾅',
-    'ドン': '쿵',
-    'ドーン': '쿵',
-    'ズキン': '욱신',
-    'ズキッ': '욱신',
-    'ピタ': '뚝',
-    'ピタッ': '뚝',
-    'シーン': '조용',
-    'ザワ': '웅성',
-    'ザワザワ': '웅성웅성',
-    'ゴゴゴ': '고고고',
-    'ゴゴゴゴ': '고고고',
-    'メキメキ': '우지직',
-    'ビリビリ': '찌릿찌릿',
-    'ジロ': '찌릿',
-    'ジロッ': '찌릿',
-    'チラ': '힐끔',
-    'チラッ': '힐끔',
-    'ニコ': '생긋',
-    'ニコッ': '생긋',
-    'ニヤ': '씨익',
-    'ペコリ': '꾸벅',
-    'コク': '끄덕',
-    'コクン': '끄덕',
-    'ギュ': '꼬옥',
-    'ギュッ': '꼬옥',
-    'ぎゅっ': '꼬옥',
-    'ポカ': '멍',
-    'ポカン': '멍',
-    'ガーン': '털썩',
-    'シュン': '시무룩',
-    'ボー': '멍',
-    'ボソ': '중얼',
-    'ボソッ': '중얼',
-    'ヒソヒソ': '소곤소곤',
-    'ワイワイ': '와글와글',
-    'わいわい': '와글와글',
-    'キラキラ': '반짝반짝',
-    'ふわふわ': '폭신폭신',
-    'もふもふ': '복실복실',
-    'ぴょん': '폴짝',
-    'ぽん': '톡',
-    'ぐい': '확',
-    'グイ': '확',
-    'すっ': '쓱',
-    'スッ': '쓱',
-  };
-
-  static final RegExp _trailingPunctRegex = RegExp(r'([!?]+|\.{2,}|~+|。)+$');
-  static final RegExp _purePunctRegex = RegExp(r'^[!?\.\s~]+$');
-
-  static String _normalizeForLookup(String input) {
-    return input
-        .replaceAll('\u3000', ' ')
-        .replaceAll('！', '!')
-        .replaceAll('？', '?')
-        .replaceAll('…', '...')
-        .replaceAll('・・・', '...')
-        .replaceAll('〜', '~')
-        .replaceAll('～', '~')
-        .replaceAll(RegExp(r'\s+'), '')
-        .trim();
-  }
-
-  static String? lookup(String text) {
-    final compact = _normalizeForLookup(text);
-    if (compact.isEmpty || compact.length > 16) return null;
-
-    if (_purePunctRegex.hasMatch(compact)) {
-      return compact.replaceAll(RegExp(r'\.{4,}'), '...');
-    }
-
-    final direct = _exactOrStemMap[compact];
-    if (direct != null) return direct;
-
-    final punctMatch = _trailingPunctRegex.firstMatch(compact);
-    if (punctMatch != null) {
-      final stem = compact.substring(0, punctMatch.start);
-      final suffix = punctMatch.group(0)!;
-      final stemHit = _exactOrStemMap[stem];
-      if (stemHit != null) {
-        final cleanSuffix = suffix.replaceAll('。', '').replaceAll(RegExp(r'\.{4,}'), '...');
-        if (cleanSuffix.isEmpty) return stemHit;
-        return '$stemHit$cleanSuffix';
-      }
-    }
-
-    return null;
-  }
 }
 
 class JaTranslationRouter {
@@ -1630,6 +1423,7 @@ class JaTranslationRouter {
   final Future<List<String>?> Function(List<String> enLines) firefoxEnKoTranslate;
   final Future<List<String>?> Function(List<String> texts, {required String srcLang})
       onnxNllbTranslate;
+  final JaShortUtteranceCache? shortCache;
 
   const JaTranslationRouter({
     required this.rustBatchPreprocess,
@@ -1646,6 +1440,7 @@ class JaTranslationRouter {
     required this.isFirefoxEnKoInstalled,
     required this.firefoxEnKoTranslate,
     required this.onnxNllbTranslate,
+    this.shortCache,
   });
 
   static final JaTranslationRouter live = JaTranslationRouter(
@@ -1680,6 +1475,7 @@ class JaTranslationRouter {
     firefoxEnKoTranslate: (enLines) => EnKoFastNmtEngine.instance.translateBatch(enLines),
     onnxNllbTranslate: (texts, {required srcLang}) =>
         OnnxNmtEngine.instance.translateBatch(texts, srcLang: srcLang),
+    shortCache: JaShortUtteranceCache.instance,
   );
 
   Future<JaTranslationBatchOutcome> translateJaBatch(
@@ -1690,12 +1486,19 @@ class JaTranslationRouter {
       return const JaTranslationBatchOutcome(translations: [], engines: []);
     }
 
-    // 0순위: Rust Dict (0ms) + Dart 확장 단문 감탄사/의성어 패스트패스
+    await FastPathDictUpdater.initialize();
+    if (shortCache != null) {
+      await shortCache!.ensureLoaded();
+    }
+
+    // 0순위: Rust Dict (0ms) + Layer 1 Fast-Path 사전 (0ms) + Layer 2 로컬 단문 캐시 (0ms)
     final rustItems = rustBatchPreprocess(rawTexts);
     final needNmtIndices = <int>[];
     final needNmtTexts = <String>[];
     final resolvedTexts = List<String>.filled(rawTexts.length, '');
     final txEngines = List<String>.filled(rawTexts.length, '');
+    var fastPathHits = 0;
+    var shortCacheHits = 0;
 
     for (var i = 0; i < rawTexts.length; i++) {
       final item = i < rustItems.length
@@ -1709,6 +1512,7 @@ class JaTranslationRouter {
       if (item.isResolvedByDictionary) {
         resolvedTexts[i] = item.translatedText;
         txEngines[i] = 'Rust Dict (0ms)';
+        fastPathHits++;
         continue;
       }
 
@@ -1717,6 +1521,16 @@ class JaTranslationRouter {
       if (fastHit != null) {
         resolvedTexts[i] = fastHit;
         txEngines[i] = 'Rust Dict Fast-Path (0ms)';
+        fastPathHits++;
+        continue;
+      }
+
+      final cachedHit = shortCache?.lookup(item.normalizedSource) ??
+          shortCache?.lookup(rawTexts[i]);
+      if (cachedHit != null) {
+        resolvedTexts[i] = cachedHit;
+        txEngines[i] = 'Short Cache (0ms)';
+        shortCacheHits++;
         continue;
       }
 
@@ -1789,12 +1603,17 @@ class JaTranslationRouter {
       for (var j = 0; j < needNmtIndices.length; j++) {
         final idx = needNmtIndices[j];
         if (nmtOut != null && j < nmtOut.length) {
-          resolvedTexts[idx] = polishKorean(nmtOut[j], rawTexts[idx]);
+          final polished = polishKorean(nmtOut[j], rawTexts[idx]);
+          resolvedTexts[idx] = polished;
           txEngines[idx] = usedEngineLabel;
+          shortCache?.put(needNmtTexts[j], polished);
         } else {
           resolvedTexts[idx] = rawTexts[idx];
           txEngines[idx] = '모델 미설치';
         }
+      }
+      if (shortCache != null) {
+        unawaited(shortCache!.persistIfDirty());
       }
     }
 
@@ -1802,6 +1621,8 @@ class JaTranslationRouter {
       translations: resolvedTexts,
       engines: txEngines,
       recoveredCount: recoveredCount,
+      fastPathHitCount: fastPathHits,
+      shortCacheHitCount: shortCacheHits,
     );
   }
 }

@@ -1,0 +1,16 @@
+{
+  "id": "hanyu8/ja-fastpath-seed-hy-mt1-5-t4x2",
+  "title": "JA FastPath Seed HY-MT1.5 (T4x2)",
+  "code_file": "kaggle_ja_fastpath_seed.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

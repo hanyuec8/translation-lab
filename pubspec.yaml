@@ -25,6 +25,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/dict/ja_fastpath_v1.json
     - assets/testimage/chinese/
     - assets/testimage/english/
     - assets/testimage/japanese/

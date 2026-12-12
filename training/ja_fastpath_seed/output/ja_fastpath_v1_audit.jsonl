@@ -1,0 +1,1231 @@
+{"ja": "あぁ", "ko": "아아", "raw_ko": "아아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あぁっ", "ko": "아아", "raw_ko": "아아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ああ", "ko": "아아.", "raw_ko": "아아.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あああ", "ko": "아아아", "raw_ko": "아아아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ああっ", "ko": "아아っ", "raw_ko": "아아っ", "bucket": "stem", "category": "interjection", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "あいたっ", "ko": "아야타쿠", "raw_ko": "아야타쿠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あちっ", "ko": "아차", "raw_ko": "아차…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あっ", "ko": "아차.", "raw_ko": "아차.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あっかんべー", "ko": "어이쿠켄베", "raw_ko": "어이쿠켄베", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あつっ", "ko": "아차ッ", "raw_ko": "아차ッ", "bucket": "stem", "category": "interjection", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "あはは", "ko": "하하", "raw_ko": "하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あははは", "ko": "하하하", "raw_ko": "하하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あら", "ko": "아라", "raw_ko": "아라", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あらまあ", "ko": "아, 그렇군요.", "raw_ko": "아, 그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あらら", "ko": "아라라", "raw_ko": "아라라", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あー", "ko": "아아", "raw_ko": "아아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あーあ", "ko": "아아", "raw_ko": "아아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "あーっ", "ko": "아아", "raw_ko": "아아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いぃっ", "ko": "이야야", "raw_ko": "이야야", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いいえ", "ko": "아니요.", "raw_ko": "아니요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いぇい", "ko": "이이", "raw_ko": "이이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いえ", "ko": "아니요.", "raw_ko": "아니요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いたっ", "ko": "땅", "raw_ko": "땅!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いっ", "ko": "그냥", "raw_ko": "그냥…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いてっ", "ko": "이츠키", "raw_ko": "이츠키", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いてて", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いひひ", "ko": "이히히", "raw_ko": "이히히", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "いやいや", "ko": "아니요, 그런 것은 아닙니다.", "raw_ko": "아니요, 그런 것은 아닙니다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うぅ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うぅっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うぅー", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ううっ", "ko": "으으으", "raw_ko": "으으으…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ううん", "ko": "아니요.", "raw_ko": "아니요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うぐっ", "ko": "으윽", "raw_ko": "으윽…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うげっ", "ko": "으엣", "raw_ko": "으엣", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うそぉ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うそっ", "ko": "말도 안 돼요.", "raw_ko": "말도 안 돼요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うそー", "ko": "거짓이야.", "raw_ko": "거짓이야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うはは", "ko": "하하하", "raw_ko": "하하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うふふ", "ko": "우후후", "raw_ko": "우후후", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うへぇ", "ko": "우에에", "raw_ko": "우에에", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うまっ", "ko": "잘하네요.", "raw_ko": "잘하네요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うりゃっ", "ko": "그렇게 하자.", "raw_ko": "그렇게 하자.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うわぁ", "ko": "와아아", "raw_ko": "와아아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うわあ", "ko": "와아", "raw_ko": "와아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うわっ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うん", "ko": "응.", "raw_ko": "응.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うんうん", "ko": "네, 네.", "raw_ko": "네, 네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "うー", "ko": "우우", "raw_ko": "우우…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えいっ", "ko": "에이익", "raw_ko": "에이익!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えぇ", "ko": "네.", "raw_ko": "네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えぇっ", "ko": "에이", "raw_ko": "에이…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ええ", "ko": "네.", "raw_ko": "네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ええっ", "ko": "정말이죠", "raw_ko": "정말이죠?", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えっ", "ko": "에엣", "raw_ko": "에엣…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えへっ", "ko": "헤헤", "raw_ko": "헤헤…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えへへ", "ko": "에헤헤", "raw_ko": "에헤헤", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えー", "ko": "에이", "raw_ko": "에이…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "えーっ", "ko": "에이", "raw_ko": "에이…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おい", "ko": "이봐요.", "raw_ko": "이봐요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おいおい", "ko": "이봐요, 이봐요.", "raw_ko": "이봐요, 이봐요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おぉ", "ko": "오오", "raw_ko": "오오", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おぉー", "ko": "오오ー", "raw_ko": "오오ー", "bucket": "stem", "category": "interjection", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "おおお", "ko": "오오오", "raw_ko": "오오오", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おおっ", "ko": "오오", "raw_ko": "오오!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おおー", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おっ", "ko": "오케이.", "raw_ko": "오케이.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おっと", "ko": "아이고.", "raw_ko": "아이고.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おっとっと", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おほほ", "ko": "하하", "raw_ko": "하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おやおや", "ko": "오오, 정말이네요.", "raw_ko": "오오, 정말이네요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おりゃっ", "ko": "젠장", "raw_ko": "젠장!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おわた", "ko": "끝", "raw_ko": "끝", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おー", "ko": "오~", "raw_ko": "오~", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おーい", "ko": "어이", "raw_ko": "어이!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "おーっ", "ko": "오오", "raw_ko": "오오!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "がはは", "ko": "가하하", "raw_ko": "가하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "きゃあ", "ko": "야아", "raw_ko": "야아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "きゃっ", "ko": "야호", "raw_ko": "야호!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぎゃあ", "ko": "야아", "raw_ko": "야아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぎゃっ", "ko": "아야", "raw_ko": "아야!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぎゃはは", "ko": "와하하", "raw_ko": "와하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぎゃー", "ko": "아야~", "raw_ko": "아야~", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぎょっ", "ko": "와우", "raw_ko": "와우!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くぅ", "ko": "으으", "raw_ko": "으으", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くぅっ", "ko": "으악", "raw_ko": "으악!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くくく", "ko": "쿠쿠쿠", "raw_ko": "쿠쿠쿠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くしゅん", "ko": "쿠슈운", "raw_ko": "쿠슈운", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くすくす", "ko": "희미하게 웃는 소리", "raw_ko": "희미하게 웃는 소리", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くすっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くそ", "ko": "젠장.", "raw_ko": "젠장.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くそっ", "ko": "젠장.", "raw_ko": "젠장.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くっ", "ko": "흠", "raw_ko": "흠…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くっくっ", "ko": "크크크", "raw_ko": "크크크", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くっくっく", "ko": "흥흥", "raw_ko": "흥흥", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "くっそ", "ko": "젠장", "raw_ko": "젠장", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぐっ", "ko": "으흠", "raw_ko": "으흠…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぐぬっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぐぬぬ", "ko": "으윽", "raw_ko": "으윽…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "けけけ", "ko": "케케케", "raw_ko": "케케케", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "けっ", "ko": "정말이야.", "raw_ko": "정말이야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "けほっ", "ko": "쿨쿨", "raw_ko": "쿨쿨", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "げげっ", "ko": "헤헤", "raw_ko": "헤헤…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "げっ", "ko": "젠장.", "raw_ko": "젠장.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "げほっ", "ko": "흐흐흐", "raw_ko": "흐흐흐", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "こら", "ko": "이봐요.", "raw_ko": "이봐요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "こらっ", "ko": "이봐요", "raw_ko": "이봐요!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "こわっ", "ko": "무서워요.", "raw_ko": "무서워요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ごくっ", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ごくん", "ko": "으깃이다.", "raw_ko": "으깃이다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ごほっ", "ko": "고호쿠", "raw_ko": "고호쿠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "さむっ", "ko": "짜증나요.", "raw_ko": "짜증나요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "しまった", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "しーっ", "ko": "쉿", "raw_ko": "쉿…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "すごっ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "せーの", "ko": "세이시", "raw_ko": "세이시!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぜぇぜぇ", "ko": "제이제이", "raw_ko": "제이제이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぜえぜえ", "ko": "제에에에", "raw_ko": "제에에에", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "そうか", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "そうそう", "ko": "네, 그렇습니다.", "raw_ko": "네, 그렇습니다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "そっか", "ko": "아하, 그렇군요.", "raw_ko": "아하, 그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ちくしょう", "ko": "젠장", "raw_ko": "젠장", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ちくしょー", "ko": "젠장", "raw_ko": "젠장…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ちっ", "ko": "쳇", "raw_ko": "쳇", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "つめたっ", "ko": "차갑다.", "raw_ko": "차갑다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "てへ", "ko": "테헤", "raw_ko": "테헤", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "てへっ", "ko": "테헤츠", "raw_ko": "테헤츠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "てへぺろ", "ko": "테헤페로", "raw_ko": "테헤페로", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "てやっ", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "とあっ", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "どひゃー", "ko": "와아아", "raw_ko": "와아아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "なっ", "ko": "그렇다.", "raw_ko": "그렇다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "なぬっ", "ko": "어머나", "raw_ko": "어머나…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "なるほど", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "なるほどね", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "にこっ", "ko": "니코", "raw_ko": "니코", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "にやっ", "ko": "히야쿠", "raw_ko": "히야쿠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "にやり", "ko": "웃음", "raw_ko": "웃음", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぬぅ", "ko": "누우", "raw_ko": "누우", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぬっ", "ko": "누쓰", "raw_ko": "누쓰", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ねぇ", "ko": "이봐요.", "raw_ko": "이봐요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ねえ", "ko": "야,", "raw_ko": "야,", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ねえねえ", "ko": "야, 야야.", "raw_ko": "야, 야야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はぁ", "ko": "하아", "raw_ko": "하아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はぁっ", "ko": "하아", "raw_ko": "하아…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はぁはぁ", "ko": "하아하아", "raw_ko": "하아하아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はぁー", "ko": "하아~", "raw_ko": "하아~", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はあ", "ko": "아하", "raw_ko": "아하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はあはあ", "ko": "하하하", "raw_ko": "하하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はい", "ko": "네.", "raw_ko": "네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はいはい", "ko": "네, 네.", "raw_ko": "네, 네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はっ", "ko": "와", "raw_ko": "와!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はっはっ", "ko": "하하", "raw_ko": "하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ははっ", "ko": "하하", "raw_ko": "하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ははは", "ko": "하하하", "raw_ko": "하하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "はーい", "ko": "네.", "raw_ko": "네.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひぃっ", "ko": "으아악", "raw_ko": "으아악!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひぃひぃ", "ko": "으이이이", "raw_ko": "으이이이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひっ", "ko": "아파요.", "raw_ko": "아파요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひひひ", "ko": "히히히", "raw_ko": "히히히", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひゃあ", "ko": "아아", "raw_ko": "아아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ひゃっ", "ko": "하악", "raw_ko": "하악", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふぅ", "ko": "푸우", "raw_ko": "푸우", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふぅー", "ko": "푸우~", "raw_ko": "푸우~", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふう", "ko": "후우", "raw_ko": "후우…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふっ", "ko": "푸", "raw_ko": "푸", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふふ", "ko": "흥흥", "raw_ko": "흥흥", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふふっ", "ko": "흥흥", "raw_ko": "흥흥", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふふふ", "ko": "ふふふ", "raw_ko": "ふふふ", "bucket": "stem", "category": "interjection", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ふふん", "ko": "흥흥", "raw_ko": "흥흥", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふむ", "ko": "흠", "raw_ko": "흠…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふむふむ", "ko": "음… 이해가 되네요.", "raw_ko": "음… 이해가 되네요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふん", "ko": "흥", "raw_ko": "흥", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふんっ", "ko": "흥", "raw_ko": "흥!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふー", "ko": "푸우", "raw_ko": "푸우", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ふーん", "ko": "흥", "raw_ko": "흥…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぶはっ", "ko": "버흐", "raw_ko": "버흐", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぶふっ", "ko": "부푸", "raw_ko": "부푸", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぷくく", "ko": "푸쿠쿠", "raw_ko": "푸쿠쿠", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぷっ", "ko": "푸~", "raw_ko": "푸~", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぷはっ", "ko": "흐하핫", "raw_ko": "흐하핫", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぷぷっ", "ko": "푸푸", "raw_ko": "푸푸", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へぇ", "ko": "흥미롭군요.", "raw_ko": "흥미롭군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へぇー", "ko": "흥미롭군요.", "raw_ko": "흥미롭군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へくしゅん", "ko": "헤쿠슌", "raw_ko": "헤쿠슌", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へっ", "ko": "헤프", "raw_ko": "헤프", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へへっ", "ko": "헤헤っ", "raw_ko": "헤헤っ", "bucket": "stem", "category": "interjection", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "へへへ", "ko": "헤헤헤", "raw_ko": "헤헤헤", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へー", "ko": "헤이", "raw_ko": "헤이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "へーえ", "ko": "흥미롭군요.", "raw_ko": "흥미롭군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "べー", "ko": "베이", "raw_ko": "베이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほぉ", "ko": "오호", "raw_ko": "오호", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほぉー", "ko": "오, 그렇군요.", "raw_ko": "오, 그렇군요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほお", "ko": "볼", "raw_ko": "볼", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほっ", "ko": "편안해요.", "raw_ko": "편안해요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほっと", "ko": "편안해요.", "raw_ko": "편안해요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほら", "ko": "자, 보세요.", "raw_ko": "자, 보세요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほらほら", "ko": "자, 자요.", "raw_ko": "자, 자요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほんと", "ko": "정말이야.", "raw_ko": "정말이야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほんとに", "ko": "정말이에요.", "raw_ko": "정말이에요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほー", "ko": "흐으", "raw_ko": "흐으…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ほーう", "ko": "흐음", "raw_ko": "흐음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "まあまあ", "ko": "꽤 괜찮아요.", "raw_ko": "꽤 괜찮아요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "まずっ", "ko": "먼저", "raw_ko": "먼저…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "まったく", "ko": "전혀 그렇지 않아요.", "raw_ko": "전혀 그렇지 않아요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "むぅ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "むっ", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "むむっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "もしもし", "ko": "여보세요.", "raw_ko": "여보세요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やぁ", "ko": "야아", "raw_ko": "야아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やあ", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やあっ", "ko": "야아아", "raw_ko": "야아아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やった", "ko": "해냈어", "raw_ko": "해냈어!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やったね", "ko": "잘했어.", "raw_ko": "잘했어.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やったー", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やばっ", "ko": "위험해", "raw_ko": "위험해!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やられた", "ko": "공격당했어.", "raw_ko": "공격당했어.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "やれやれ", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "よし", "ko": "좋아요.", "raw_ko": "좋아요.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "よっ", "ko": "야", "raw_ko": "야!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "よっしゃ", "ko": "잘했어", "raw_ko": "잘했어!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "よー", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "よーし", "ko": "좋아요", "raw_ko": "좋아요!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わぁ", "ko": "와아", "raw_ko": "와아", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わぁっ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わあ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わっ", "ko": "아이고", "raw_ko": "아이고!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わはは", "ko": "와하하", "raw_ko": "와하하", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わーい", "ko": "와이", "raw_ko": "와이!", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "わーお", "ko": "와오", "raw_ko": "와오", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んぁ", "ko": "아흐", "raw_ko": "아흐", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んぅ", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んっ", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んん", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んんっ", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "んー", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "イェイ", "ko": "예이", "raw_ko": "예이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "シーッ", "ko": "시이이", "raw_ko": "시이이", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "バンザイ", "ko": "앞으로 몸을 구부립니다.", "raw_ko": "앞으로 몸을 구부립니다.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "マジか", "ko": "진짜야", "raw_ko": "진짜야?", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "マジで", "ko": "진짜야.", "raw_ko": "진짜야.", "bucket": "stem", "category": "interjection", "kept": true, "reason": "ok"}
+{"ja": "ぐぅ", "ko": "으으", "raw_ko": "으으", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "アタフタ", "ko": "아타프타", "raw_ko": "아타프타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "イライラ", "ko": "화가 난다", "raw_ko": "화가 난다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ウキウキ", "ko": "흥분된 마음", "raw_ko": "흥분된 마음", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ウジウジ", "ko": "우지우지", "raw_ko": "우지우지", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ウトウト", "ko": "졸리네요.", "raw_ko": "졸리네요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ウロウロ", "ko": "여기저기 돌아다니기", "raw_ko": "여기저기 돌아다니기", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "エーン", "ko": "에이온", "raw_ko": "에이온", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "オドオド", "ko": "겁스러운/불쾌한", "raw_ko": "겁스러운/불쾌한", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "オロオロ", "ko": "어리석은 짓을 하고 있어요.", "raw_ko": "어리석은 짓을 하고 있어요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カァッ", "ko": "카악", "raw_ko": "카악", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カサカサ", "ko": "닳아서 거칠어진 표면", "raw_ko": "닳아서 거칠어진 표면", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カチカチ", "ko": "까치카치", "raw_ko": "까치카치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カチッ", "ko": "닫히다", "raw_ko": "닫히다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カチャッ", "ko": "카차챠", "raw_ko": "카차챠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カチャン", "ko": "카찬", "raw_ko": "카찬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カッ", "ko": "카쿠", "raw_ko": "카쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カラン", "ko": "칼란", "raw_ko": "칼란", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カランコロン", "ko": "칼란코론", "raw_ko": "칼란코론", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カンカン", "ko": "캉캉", "raw_ko": "캉캉", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "カーン", "ko": "카안", "raw_ko": "카안", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガクガク", "ko": "떨리다/경직되다", "raw_ko": "떨리다/경직되다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガクッ", "ko": "아프다.", "raw_ko": "아프다.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガクブル", "ko": "와우", "raw_ko": "와우!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガシッ", "ko": "잡아요.", "raw_ko": "잡아요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガシャン", "ko": "쾅", "raw_ko": "쾅!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガシャーン", "ko": "쾅", "raw_ko": "쾅!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガタガタ", "ko": "흔들리는 것 같아요.", "raw_ko": "흔들리는 것 같아요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガタッ", "ko": "땅이 울렸다.", "raw_ko": "땅이 울렸다.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガタン", "ko": "땅이 울리는 소리", "raw_ko": "땅이 울리는 소리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガチャ", "ko": "가차", "raw_ko": "가차", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガチャッ", "ko": "개창소리", "raw_ko": "개창소리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガチャン", "ko": "딸깅", "raw_ko": "딸깅", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガツガツ", "ko": "급하게", "raw_ko": "급하게", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガツッ", "ko": "쾅", "raw_ko": "쾅!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガツン", "ko": "엄청나게", "raw_ko": "엄청나게", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガビーン", "ko": "가비엔", "raw_ko": "가비엔", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガブッ", "ko": "가부", "raw_ko": "가부", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガブリ", "ko": "가브리", "raw_ko": "가브리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガヤガヤ", "ko": "소란스러운 소리들", "raw_ko": "소란스러운 소리들", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガリガリ", "ko": "갈갈", "raw_ko": "갈갈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガリッ", "ko": "갤리", "raw_ko": "갤리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガン見", "ko": "몰래 쳐다보기", "raw_ko": "몰래 쳐다보기", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ガーン", "ko": "와우", "raw_ko": "와우!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キィィ", "ko": "키이이", "raw_ko": "키이이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キッ", "ko": "키키", "raw_ko": "키키", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キョトン", "ko": "혼란스러워요.", "raw_ko": "혼란스러워요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キョロキョロ", "ko": "여기저기 둘러보기", "raw_ko": "여기저기 둘러보기", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キラキラ", "ko": "반짝반짝", "raw_ko": "반짝반짝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キラッ", "ko": "키라쿠", "raw_ko": "키라쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キラン", "ko": "키란", "raw_ko": "키란", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キリッ", "ko": "깔끔해요.", "raw_ko": "깔끔해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "キーッ", "ko": "키이이", "raw_ko": "키이이!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギィィ", "ko": "기이", "raw_ko": "기이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギギギ", "ko": "기기기", "raw_ko": "기기기", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギクッ", "ko": "놀랐어요.", "raw_ko": "놀랐어요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギクリ", "ko": "깜짝이야.", "raw_ko": "깜짝이야.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギシギシ", "ko": "삐걱삐걱", "raw_ko": "삐걱삐걱", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギシッ", "ko": "기시쉬", "raw_ko": "기시쉬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギッ", "ko": "으윽", "raw_ko": "으윽…", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギュウ", "ko": "규우", "raw_ko": "규우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギュウギュウ", "ko": "꽉꽉", "raw_ko": "꽉꽉", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギュッ", "ko": "꾹", "raw_ko": "꾹", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギュー", "ko": "윽", "raw_ko": "윽", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギラギラ", "ko": "밝고 눈부신", "raw_ko": "밝고 눈부신", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ギラッ", "ko": "길라쿠", "raw_ko": "길라쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クスクス", "ko": "쿠스쿠스", "raw_ko": "쿠스쿠스", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クスッ", "ko": "희극적이네요.", "raw_ko": "희극적이네요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クタクタ", "ko": "개구리처럼 축 늘어진 모습", "raw_ko": "개구리처럼 축 늘어진 모습", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クチャ", "ko": "쿠차", "raw_ko": "쿠차", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クヨクヨ", "ko": "큐요쿠쿠", "raw_ko": "큐요쿠쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クラクラ", "ko": "클라클라", "raw_ko": "클라클라", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クラッ", "ko": "클라크", "raw_ko": "클라크", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クルクル", "ko": "쿨쿨", "raw_ko": "쿨쿨", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "クルッ", "ko": "클루", "raw_ko": "클루", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グイグイ", "ko": "자연스럽게, 유쾌하게", "raw_ko": "자연스럽게, 유쾌하게", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グイッ", "ko": "굿이", "raw_ko": "굿이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グゥー", "ko": "그우", "raw_ko": "그우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グサッ", "ko": "끄아악", "raw_ko": "끄아악", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グサリ", "ko": "구사리", "raw_ko": "구사리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グショグショ", "ko": "그쇼그쇼", "raw_ko": "그쇼그쇼", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グラグラ", "ko": "흔들리는 것", "raw_ko": "흔들리는 것", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グラッ", "ko": "그래프", "raw_ko": "그래프", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グルグル", "ko": "그루그루", "raw_ko": "그루그루", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グーグー", "ko": "구구", "raw_ko": "구구", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "グーッ", "ko": "으으으", "raw_ko": "으으으…", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ケラケラ", "ko": "케라케라", "raw_ko": "케라케라", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゲラゲラ", "ko": "꺼르라꺼르라", "raw_ko": "꺼르라꺼르라", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コクコク", "ko": "콕콕", "raw_ko": "콕콕", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コクリ", "ko": "코클리", "raw_ko": "코클리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コクン", "ko": "쿵쿵", "raw_ko": "쿵쿵", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コソコソ", "ko": "조용히/둘러앉아서", "raw_ko": "조용히/둘러앉아서", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コツコツ", "ko": "조금씩, 천천히", "raw_ko": "조금씩, 천천히", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コンコン", "ko": "콘콘", "raw_ko": "콘콘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "コーン", "ko": "콘", "raw_ko": "콘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴォォ", "ko": "고오오", "raw_ko": "고오오", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴオォ", "ko": "고오오", "raw_ko": "고오오", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴクゴク", "ko": "꼬꼬", "raw_ko": "꼬꼬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴクッ", "ko": "꼬꼬", "raw_ko": "꼬꼬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴゴゴ", "ko": "고고고", "raw_ko": "고고고", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴツッ", "ko": "쾅", "raw_ko": "쾅!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴツン", "ko": "고츠ン", "raw_ko": "고츠ン", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ゴトン", "ko": "구톤", "raw_ko": "구톤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゴロゴロ", "ko": "고로고로", "raw_ko": "고로고로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ササッ", "ko": "살살", "raw_ko": "살살", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "サッ", "ko": "사쓰", "raw_ko": "사쓰", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "サラサラ", "ko": "사라사라", "raw_ko": "사라사라", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "サワサワ", "ko": "사와사와", "raw_ko": "사와사와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザクザク", "ko": "짝짝짝", "raw_ko": "짝짝짝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザクッ", "ko": "자쿠쿠", "raw_ko": "자쿠쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザザッ", "ko": "자자", "raw_ko": "자자", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザザー", "ko": "자자", "raw_ko": "자자", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザッ", "ko": "자쉬", "raw_ko": "자쉬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザラザラ", "ko": "질척질척", "raw_ko": "질척질척", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザワ", "ko": "자와", "raw_ko": "자와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザワザワ", "ko": "잡다한 것들", "raw_ko": "잡다한 것들", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ザーザー", "ko": "자자", "raw_ko": "자자", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シィン", "ko": "신", "raw_ko": "신", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シクシク", "ko": "시크시크", "raw_ko": "시크시크", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シュッ", "ko": "슛", "raw_ko": "슛", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シュルッ", "ko": "슐루", "raw_ko": "슐루", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シュワ", "ko": "슈와", "raw_ko": "슈와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シュワシュワ", "ko": "슈와슈와", "raw_ko": "슈와슈와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シュン", "ko": "신", "raw_ko": "신", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ショボン", "ko": "쇼본", "raw_ko": "쇼본", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シーン", "ko": "장면", "raw_ko": "장면", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "シーーーン", "ko": "쉐이엔", "raw_ko": "쉐이엔", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジャン", "ko": "장", "raw_ko": "장", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジャーン", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジュッ", "ko": "주쿠", "raw_ko": "주쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジュルッ", "ko": "주르르", "raw_ko": "주르르", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジュワッ", "ko": "주와우", "raw_ko": "주와우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジロジロ", "ko": "조로조로", "raw_ko": "조로조로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジロッ", "ko": "지로쿠", "raw_ko": "지로쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ジーッ", "ko": "지우", "raw_ko": "지우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スイスイ", "ko": "스위스처럼", "raw_ko": "스위스처럼", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ススッ", "ko": "스스스", "raw_ko": "스스스", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スッ", "ko": "슉.", "raw_ko": "슉.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スッと", "ko": "조용히", "raw_ko": "조용히", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スベスベ", "ko": "매끈매끈", "raw_ko": "매끈매끈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スヤスヤ", "ko": "스야스야", "raw_ko": "스야스야", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スンッ", "ko": "쉿", "raw_ko": "쉿", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "スーッ", "ko": "스쿠", "raw_ko": "스쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズゥン", "ko": "즈운", "raw_ko": "즈운", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズキズキ", "ko": "아프다", "raw_ko": "아프다…", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズキッ", "ko": "즈키ッ", "raw_ko": "즈키ッ", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ズキューン", "ko": "즈쿠윤", "raw_ko": "즈쿠윤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズキン", "ko": "즈킨", "raw_ko": "즈킨", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズサッ", "ko": "즈사쓰", "raw_ko": "즈사쓰", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズシャッ", "ko": "즈샤쉬", "raw_ko": "즈샤쉬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズズズ", "ko": "즈즈즈", "raw_ko": "즈즈즈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズズッ", "ko": "즈즈ッ", "raw_ko": "즈즈ッ", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ズッ", "ko": "즈쿠", "raw_ko": "즈쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズドン", "ko": "뿌우단", "raw_ko": "뿌우단", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズドーン", "ko": "즈도운", "raw_ko": "즈도운", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズバッ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズバン", "ko": "와보ん", "raw_ko": "와보ん", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ズルズル", "ko": "천천히, 느리게", "raw_ko": "천천히, 느리게", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ズーン", "ko": "쿤", "raw_ko": "쿤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ソワソワ", "ko": "불안해요.", "raw_ko": "불안해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゾクゾク", "ko": "소큐소큐", "raw_ko": "소큐소큐", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゾクッ", "ko": "소크쿠", "raw_ko": "소크쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゾッ", "ko": "소스", "raw_ko": "소스", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ゾワッ", "ko": "조와", "raw_ko": "조와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "タタタ", "ko": "타타타", "raw_ko": "타타타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "タッタッタ", "ko": "타타타", "raw_ko": "타타타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ダダダ", "ko": "다다다", "raw_ko": "다다다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ダッ", "ko": "다", "raw_ko": "다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チカチカ", "ko": "깜깜", "raw_ko": "깜깜", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チャリン", "ko": "차린", "raw_ko": "차린", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チュウ", "ko": "추우", "raw_ko": "추우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チュッ", "ko": "쉿", "raw_ko": "쉿", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チュー", "ko": "추", "raw_ko": "추", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チラチラ", "ko": "살짝살짝", "raw_ko": "살짝살짝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チラッ", "ko": "찍어보세요.", "raw_ko": "찍어보세요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チリン", "ko": "친링", "raw_ko": "친링", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チン", "ko": "징", "raw_ko": "징", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "チーン", "ko": "치ーン", "raw_ko": "치ーン", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ツヤツヤ", "ko": "매끈매끈", "raw_ko": "매끈매끈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ツルツル", "ko": "부드럽게", "raw_ko": "부드럽게", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ツン", "ko": "징", "raw_ko": "징", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "テッテレー", "ko": "테테레", "raw_ko": "테테레", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "デデン", "ko": "데덴", "raw_ko": "데덴", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "デレ", "ko": "데레", "raw_ko": "데레", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "トゥクン", "ko": "투쿤", "raw_ko": "투쿤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "トコトコ", "ko": "토코토코", "raw_ko": "토코토코", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "トンッ", "ko": "톤", "raw_ko": "톤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "トントン", "ko": "탁탁", "raw_ko": "탁탁", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドカン", "ko": "덕칸", "raw_ko": "덕칸", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドカーン", "ko": "둑아인", "raw_ko": "둑아인", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドキッ", "ko": "놀랐어요.", "raw_ko": "놀랐어요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドキドキ", "ko": "두근두근", "raw_ko": "두근두근", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドクドク", "ko": "드루드루", "raw_ko": "드루드루", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドクン", "ko": "쿵", "raw_ko": "쿵", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドゴォ", "ko": "도고오", "raw_ko": "도고오", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドゴーン", "ko": "도곤", "raw_ko": "도곤", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドサッ", "ko": "덤살", "raw_ko": "덤살", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドスッ", "ko": "둘러싸다", "raw_ko": "둘러싸다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドスン", "ko": "둔", "raw_ko": "둔", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドタバタ", "ko": "소란스러운 상황", "raw_ko": "소란스러운 상황", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドタン", "ko": "두탄", "raw_ko": "두탄", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドドド", "ko": "도도도", "raw_ko": "도도도", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドドン", "ko": "둥둥", "raw_ko": "둥둥", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドン", "ko": "돈", "raw_ko": "돈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ドーン", "ko": "둔", "raw_ko": "둔", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニコッ", "ko": "니코ッ", "raw_ko": "니코ッ", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ニコニコ", "ko": "니코니코", "raw_ko": "니코니코", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニッコリ", "ko": "니코리", "raw_ko": "니코리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニマッ", "ko": "니마ッ", "raw_ko": "니마ッ", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ニマニマ", "ko": "니마니마", "raw_ko": "니마니마", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニヤッ", "ko": "흐음", "raw_ko": "흐음…", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニヤニヤ", "ko": "비웃는 듯한 표정", "raw_ko": "비웃는 듯한 표정", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ニヤリ", "ko": "웃음이 나네요.", "raw_ko": "웃음이 나네요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヌルヌル", "ko": "누르누르", "raw_ko": "누르누르", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ハッ", "ko": "하", "raw_ko": "하!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ハッと", "ko": "깜짝이야.", "raw_ko": "깜짝이야.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バキッ", "ko": "땡깅", "raw_ko": "땡깅", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バキバキ", "ko": "뜨거워서 타는 것 같아요.", "raw_ko": "뜨거워서 타는 것 같아요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バシッ", "ko": "짜잔", "raw_ko": "짜잔!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バタッ", "ko": "땅딸기", "raw_ko": "땅딸기", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バタバタ", "ko": "서둘러야 해요.", "raw_ko": "서둘러야 해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バタン", "ko": "바탄", "raw_ko": "바탄", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バチン", "ko": "바친", "raw_ko": "바친", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ババン", "ko": "바반", "raw_ko": "바반", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バン", "ko": "밴", "raw_ko": "밴", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "バーン", "ko": "버넘", "raw_ko": "버넘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パァッ", "ko": "파아", "raw_ko": "파아", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パクッ", "ko": "팍", "raw_ko": "팍", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パクパク", "ko": "팍팍", "raw_ko": "팍팍", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パサパサ", "ko": "닳아서 딱딱해진 것 같아요.", "raw_ko": "닳아서 딱딱해진 것 같아요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パタッ", "ko": "팟", "raw_ko": "팟!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パタパタ", "ko": "파타파타", "raw_ko": "파타파타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パチッ", "ko": "딸깍", "raw_ko": "딸깍", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パチパチ", "ko": "짝짝짝", "raw_ko": "짝짝짝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パチン", "ko": "팁닝", "raw_ko": "팁닝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パッ", "ko": "패스", "raw_ko": "패스", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パン", "ko": "빵", "raw_ko": "빵", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "パーン", "ko": "판", "raw_ko": "판", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヒソヒソ", "ko": "살짝 속삭이는 소리", "raw_ko": "살짝 속삭이는 소리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヒヤッ", "ko": "아파요", "raw_ko": "아파요…", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヒヤヒヤ", "ko": "조금 긴장되네요.", "raw_ko": "조금 긴장되네요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヒュッ", "ko": "휘익", "raw_ko": "휘익", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヒュー", "ko": "휴", "raw_ko": "휴", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビクッ", "ko": "뿌취", "raw_ko": "뿌취", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビクビク", "ko": "비키비키", "raw_ko": "비키비키", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビクリ", "ko": "비큐리", "raw_ko": "비큐리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビシッ", "ko": "딱", "raw_ko": "딱!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビショビショ", "ko": "맛이 이상한 음식", "raw_ko": "맛이 이상한 음식", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビタン", "ko": "비탄", "raw_ko": "비탄", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビュッ", "ko": "보우", "raw_ko": "보우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビューン", "ko": "뷰엔", "raw_ko": "뷰엔", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ビヨーン", "ko": "비욘", "raw_ko": "비욘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピカッ", "ko": "반짝이네요.", "raw_ko": "반짝이네요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピカピカ", "ko": "반짝반짝", "raw_ko": "반짝반짝", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピコン", "ko": "피코ン", "raw_ko": "피코ン", "bucket": "stem", "category": "sfx", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ピシャッ", "ko": "퍽", "raw_ko": "퍽!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピシャン", "ko": "피샨", "raw_ko": "피샨", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピタッ", "ko": "딱", "raw_ko": "딱!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピタリ", "ko": "바로 그거야.", "raw_ko": "바로 그거야.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピッ", "ko": "피치", "raw_ko": "피치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピピッ", "ko": "피피이", "raw_ko": "피피이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピョン", "ko": "핑", "raw_ko": "핑", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピョンピョン", "ko": "피용피용", "raw_ko": "피용피용", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピロリン", "ko": "피로린", "raw_ko": "피로린", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピンポン", "ko": "피놈", "raw_ko": "피놈", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピンポーン", "ko": "딸깅", "raw_ko": "딸깅", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ピーッ", "ko": "피이이", "raw_ko": "피이이!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フフッ", "ko": "흥흥", "raw_ko": "흥흥", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フラッ", "ko": "플라치", "raw_ko": "플라치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フラフラ", "ko": "비틀거리며 걷는다.", "raw_ko": "비틀거리며 걷는다.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フルフル", "ko": "풀풀", "raw_ko": "풀풀", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フワッ", "ko": "흐와우", "raw_ko": "흐와우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フワフワ", "ko": "푸아푸아", "raw_ko": "푸아푸아", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "フンッ", "ko": "흥", "raw_ko": "흥!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブォン", "ko": "푸온", "raw_ko": "푸온", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブツブツ", "ko": "중얼중얼", "raw_ko": "중얼중얼", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブルブル", "ko": "떨리다", "raw_ko": "떨리다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブルン", "ko": "브룬", "raw_ko": "브룬", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブンブン", "ko": "풍풍", "raw_ko": "풍풍", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブーッ", "ko": "부아", "raw_ko": "부아", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブーブー", "ko": "부부", "raw_ko": "부부", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ブーン", "ko": "붐", "raw_ko": "붐", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プイッ", "ko": "푸이이", "raw_ko": "푸이이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プップー", "ko": "푹푹", "raw_ko": "푹푹", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プニッ", "ko": "푸니치", "raw_ko": "푸니치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プニプニ", "ko": "푸니푸니", "raw_ko": "푸니푸니", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プルプル", "ko": "푸르푸르", "raw_ko": "푸르푸르", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プルルル", "ko": "푸르르르", "raw_ko": "푸르르르", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プルン", "ko": "풀른", "raw_ko": "풀른", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プルンッ", "ko": "풀른", "raw_ko": "풀른", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "プンプン", "ko": "퍽퍽", "raw_ko": "퍽퍽", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ヘトヘト", "ko": "엉망진창", "raw_ko": "엉망진창", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ベタベタ", "ko": "천박하게 굴다", "raw_ko": "천박하게 굴다", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ベラベラ", "ko": "말을 너무 많이 하는 사람", "raw_ko": "말을 너무 많이 하는 사람", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペコペコ", "ko": "페코페코", "raw_ko": "페코페코", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペシッ", "ko": "찌익", "raw_ko": "찌익", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペタッ", "ko": "페타", "raw_ko": "페타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペタペタ", "ko": "페타페타", "raw_ko": "페타페타", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペチャ", "ko": "페차", "raw_ko": "페차", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペチャクチャ", "ko": "헛소리", "raw_ko": "헛소리", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペチン", "ko": "페친", "raw_ko": "페친", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペラペラ", "ko": "말을 잘하는 사람", "raw_ko": "말을 잘하는 사람", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペロッ", "ko": "페로", "raw_ko": "페로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ペロペロ", "ko": "페로페로", "raw_ko": "페로페로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ホカホカ", "ko": "풋풋한 느낌", "raw_ko": "풋풋한 느낌", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ホッ", "ko": "피곤해요.", "raw_ko": "피곤해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボカン", "ko": "볼캉", "raw_ko": "볼캉", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボキッ", "ko": "뿌우익", "raw_ko": "뿌우익!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボコッ", "ko": "뿌우쿠", "raw_ko": "뿌우쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボコン", "ko": "보콘", "raw_ko": "보콘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボソッ", "ko": "조로요", "raw_ko": "조로요", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボソボソ", "ko": "삐걱삐걱", "raw_ko": "삐걱삐걱", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボッ", "ko": "보스", "raw_ko": "보스", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボヨン", "ko": "보영", "raw_ko": "보영", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボロッ", "ko": "바보 같은 것들", "raw_ko": "바보 같은 것들", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボロボロ", "ko": "너무 낡고 망가져 있어요.", "raw_ko": "너무 낡고 망가져 있어요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボン", "ko": "본", "raw_ko": "본", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボーッ", "ko": "보우", "raw_ko": "보우", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ボーン", "ko": "본", "raw_ko": "본", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポカポカ", "ko": "아주 시원해요.", "raw_ko": "아주 시원해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポカン", "ko": "바보 같은 것", "raw_ko": "바보 같은 것", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポタッ", "ko": "포타치", "raw_ko": "포타치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポタポタ", "ko": "조금씩, 천천히", "raw_ko": "조금씩, 천천히", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポッ", "ko": "포치", "raw_ko": "포치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポツポツ", "ko": "조금씩", "raw_ko": "조금씩", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポツン", "ko": "포춘", "raw_ko": "포춘", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポヨン", "ko": "포용", "raw_ko": "포용", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポロッ", "ko": "폴로", "raw_ko": "폴로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポロポロ", "ko": "폴로폴로", "raw_ko": "폴로폴로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポワ", "ko": "포와", "raw_ko": "포와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポワポワ", "ko": "포와포와", "raw_ko": "포와포와", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポン", "ko": "퐁", "raw_ko": "퐁", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポンッ", "ko": "퐁", "raw_ko": "퐁!", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポンポコ", "ko": "폰폰코", "raw_ko": "폰폰코", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ポンポン", "ko": "폼폼", "raw_ko": "폼폼", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ムカムカ", "ko": "불쾌함/기분 나쁨", "raw_ko": "불쾌함/기분 나쁨", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ムッ", "ko": "무쿠", "raw_ko": "무쿠", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ムニャムニャ", "ko": "무냐무냐", "raw_ko": "무냐무냐", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "メソメソ", "ko": "메소메소", "raw_ko": "메소메소", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "メラメラ", "ko": "으스스한/무시무시한", "raw_ko": "으스스한/무시무시한", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モクモク", "ko": "모크모크", "raw_ko": "모크모크", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モグモグ", "ko": "모그모그", "raw_ko": "모그모그", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モジモジ", "ko": "조용히 있어요.", "raw_ko": "조용히 있어요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モチモチ", "ko": "모치모치", "raw_ko": "모치모치", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モフモフ", "ko": "푸푸푸", "raw_ko": "푸푸푸", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "モヤモヤ", "ko": "화가 난 것 같아요.", "raw_ko": "화가 난 것 같아요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ユラユラ", "ko": "위로 위로", "raw_ko": "위로 위로", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "リンリン", "ko": "린린", "raw_ko": "린린", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ルンルン", "ko": "루룬루", "raw_ko": "루룬루", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ワイワイ", "ko": "와이와이", "raw_ko": "와이와이", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ワクワク", "ko": "정말 흥미진진해요.", "raw_ko": "정말 흥미진진해요.", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "ワンワン", "ko": "원원", "raw_ko": "원원", "bucket": "stem", "category": "sfx", "kept": true, "reason": "ok"}
+{"ja": "あたふた", "ko": "서둘러야 해요.", "raw_ko": "서둘러야 해요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "いらいら", "ko": "화가 난다", "raw_ko": "화가 난다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "うきうき", "ko": "흥분된 마음", "raw_ko": "흥분된 마음", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "うじうじ", "ko": "어쩐지", "raw_ko": "어쩐지…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "うとうと", "ko": "흐릿한 상태", "raw_ko": "흐릿한 상태…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "うろうろ", "ko": "방황하다", "raw_ko": "방황하다…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "えーん", "ko": "에엥", "raw_ko": "에엥", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "おどおど", "ko": "겁스러운 표정", "raw_ko": "겁스러운 표정", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "おろおろ", "ko": "화가 난 모습이었어요.", "raw_ko": "화가 난 모습이었어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かぁっ", "ko": "아차", "raw_ko": "아차!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かさかさ", "ko": "건조한 것 같아요.", "raw_ko": "건조한 것 같아요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かちかち", "ko": "캅캅", "raw_ko": "캅캅", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かちっ", "ko": "쿠찌치", "raw_ko": "쿠찌치", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かちゃっ", "ko": "캇차쿠", "raw_ko": "캇차쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かちゃん", "ko": "카찬", "raw_ko": "카찬", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かっ", "ko": "카쿠", "raw_ko": "카쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "からん", "ko": "쿠란", "raw_ko": "쿠란", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "からんころん", "ko": "캐논코안", "raw_ko": "캐논코안", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かんかん", "ko": "비바람", "raw_ko": "비바람", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "かーん", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がくがく", "ko": "뻐근함", "raw_ko": "뻐근함", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がくっ", "ko": "가쿠", "raw_ko": "가쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がくぶる", "ko": "가쿠부루", "raw_ko": "가쿠부루", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がしっ", "ko": "어쩐지", "raw_ko": "어쩐지…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がしゃん", "ko": "가샨", "raw_ko": "가샨", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がしゃーん", "ko": "가샨", "raw_ko": "가샨", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がたがた", "ko": "떨리는 소리", "raw_ko": "떨리는 소리", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がたっ", "ko": "가타치", "raw_ko": "가타치", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がたん", "ko": "가탄", "raw_ko": "가탄", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がちゃ", "ko": "가차", "raw_ko": "가차", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がちゃっ", "ko": "가차", "raw_ko": "가차", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がちゃん", "ko": "가찌안", "raw_ko": "가찌안", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がつがつ", "ko": "으쓱으쓱", "raw_ko": "으쓱으쓱", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がつっ", "ko": "가츠쿠", "raw_ko": "가츠쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がつん", "ko": "쿵", "raw_ko": "쿵!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がびーん", "ko": "가빈", "raw_ko": "가빈", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がぶっ", "ko": "찍어버리기", "raw_ko": "찍어버리기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がぶり", "ko": "맹물", "raw_ko": "맹물", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がやがや", "ko": "소란스러운 분위기", "raw_ko": "소란스러운 분위기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がりがり", "ko": "엄청나게", "raw_ko": "엄청나게", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がりっ", "ko": "가리쥬", "raw_ko": "가리쥬", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がん見", "ko": "암을 보기", "raw_ko": "암을 보기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "がーん", "ko": "아이고", "raw_ko": "아이고…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きぃぃ", "ko": "키이이이", "raw_ko": "키이이이", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きっ", "ko": "확실히요.", "raw_ko": "확실히요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きょとん", "ko": "깜짝이야.", "raw_ko": "깜짝이야.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きょろきょろ", "ko": "위아래로 움직이다", "raw_ko": "위아래로 움직이다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きらきら", "ko": "반짝반짝", "raw_ko": "반짝반짝", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きらっ", "ko": "반짝이네요.", "raw_ko": "반짝이네요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きらん", "ko": "키란", "raw_ko": "키란", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きりっ", "ko": "끼리쿠", "raw_ko": "끼리쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "きーっ", "ko": "쿠쿠", "raw_ko": "쿠쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎぃぃ", "ko": "으이아아", "raw_ko": "으이아아", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎぎぎ", "ko": "기기기", "raw_ko": "기기기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎくっ", "ko": "놀랐어.", "raw_ko": "놀랐어.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎくり", "ko": "놀랐어요.", "raw_ko": "놀랐어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎしぎし", "ko": "으깃으깃", "raw_ko": "으깃으깃", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎしっ", "ko": "으깃", "raw_ko": "으깃!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎっ", "ko": "으악", "raw_ko": "으악!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎゅう", "ko": "꾹", "raw_ko": "꾹", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎゅうぎゅう", "ko": "너무너무", "raw_ko": "너무너무", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎゅっ", "ko": "꾸욱", "raw_ko": "꾸욱", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎゅー", "ko": "으깬다", "raw_ko": "으깬다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎらぎら", "ko": "뜨거워요", "raw_ko": "뜨거워요", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぎらっ", "ko": "크하", "raw_ko": "크하!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くたくた", "ko": "너무 지저분해요", "raw_ko": "너무 지저분해요", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くちゃ", "ko": "크차", "raw_ko": "크차", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くよくよ", "ko": "너무 우울해요.", "raw_ko": "너무 우울해요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くらくら", "ko": "현기증이 나요.", "raw_ko": "현기증이 나요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くらっ", "ko": "어", "raw_ko": "어?", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くるくる", "ko": "윙윙", "raw_ko": "윙윙", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "くるっ", "ko": "쿨루", "raw_ko": "쿨루", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐいぐい", "ko": "밀어붙여라.", "raw_ko": "밀어붙여라.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐいっ", "ko": "쉿", "raw_ko": "쉿!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐぅー", "ko": "으으", "raw_ko": "으으…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐさっ", "ko": "찰싹", "raw_ko": "찰싹", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐさり", "ko": "쿠사리", "raw_ko": "쿠사리", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐしょぐしょ", "ko": "맛있어요.", "raw_ko": "맛있어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐらぐら", "ko": "흔들리는 것 같아요.", "raw_ko": "흔들리는 것 같아요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐらっ", "ko": "흔들리다", "raw_ko": "흔들리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐるぐる", "ko": "빙글빙글", "raw_ko": "빙글빙글", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐーぐー", "ko": "으깃으깃", "raw_ko": "으깃으깃", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぐーっ", "ko": "으으", "raw_ko": "으으!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "けらけら", "ko": "웃음이 나네요.", "raw_ko": "웃음이 나네요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "げらげら", "ko": "웃겨요.", "raw_ko": "웃겨요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こくこく", "ko": "고고고", "raw_ko": "고고고", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こくり", "ko": "콜리", "raw_ko": "콜리", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こくん", "ko": "쿠쿤", "raw_ko": "쿠쿤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こそこそ", "ko": "조용히, 몰래.", "raw_ko": "조용히, 몰래.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こつこつ", "ko": "천천히, 조금씩", "raw_ko": "천천히, 조금씩", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こんこん", "ko": "쿤쿤", "raw_ko": "쿤쿤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "こーん", "ko": "이야~", "raw_ko": "이야~", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごぉぉ", "ko": "오오오", "raw_ko": "오오오", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごおぉ", "ko": "고오오", "raw_ko": "고오오", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごくごく", "ko": "정말로요.", "raw_ko": "정말로요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごごご", "ko": "으으으으", "raw_ko": "으으으으", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごつっ", "ko": "거시기", "raw_ko": "거시기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごつん", "ko": "고쿤", "raw_ko": "고쿤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごとん", "ko": "고통스러운 것들", "raw_ko": "고통스러운 것들", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ごろごろ", "ko": "그냥 여기서 그대로 있어요.", "raw_ko": "그냥 여기서 그대로 있어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ささっ", "ko": "쉿", "raw_ko": "쉿!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "さっ", "ko": "그냥", "raw_ko": "그냥…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "さらさら", "ko": "사라사라", "raw_ko": "사라사라", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "さわさわ", "ko": "사와사와", "raw_ko": "사와사와", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざくざく", "ko": "짝짝짝", "raw_ko": "짝짝짝", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざくっ", "ko": "쉿", "raw_ko": "쉿", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざざっ", "ko": "저저저", "raw_ko": "저저저…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざざー", "ko": "지지직", "raw_ko": "지지직…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざっ", "ko": "저기", "raw_ko": "저기…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざらざら", "ko": "냉랭한 느낌", "raw_ko": "냉랭한 느낌", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざわ", "ko": "혼란스러워요.", "raw_ko": "혼란스러워요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざわざわ", "ko": "조잡한/쓸모없는 것들", "raw_ko": "조잡한/쓸모없는 것들", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ざーざー", "ko": "자자", "raw_ko": "자자", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しぃん", "ko": "시인", "raw_ko": "시인", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しくしく", "ko": "으으으으", "raw_ko": "으으으으", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しゅっ", "ko": "쉿", "raw_ko": "쉿", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しゅるっ", "ko": "쉿", "raw_ko": "쉿!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しゅわ", "ko": "슈와", "raw_ko": "슈와", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しゅわしゅわ", "ko": "부드럽고 매끄러운", "raw_ko": "부드럽고 매끄러운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しゅん", "ko": "순", "raw_ko": "순", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しょぼん", "ko": "쇼본", "raw_ko": "쇼본", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しーん", "ko": "침묵", "raw_ko": "침묵", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "しーーーん", "ko": "음", "raw_ko": "음…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じゃん", "ko": "잘됐네요.", "raw_ko": "잘됐네요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じゃーん", "ko": "자, 보세요", "raw_ko": "자, 보세요!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じゅっ", "ko": "주스", "raw_ko": "주스", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じゅるっ", "ko": "으르르", "raw_ko": "으르르", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じゅわっ", "ko": "부드러워요.", "raw_ko": "부드러워요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じろじろ", "ko": "자주 자세히 살펴보는 것", "raw_ko": "자주 자세히 살펴보는 것", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じろっ", "ko": "저럿", "raw_ko": "저럿", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "じーっ", "ko": "그냥… 그대로 있어요.", "raw_ko": "그냥… 그대로 있어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すいすい", "ko": "쉽쉽", "raw_ko": "쉽쉽", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すすっ", "ko": "흐으으", "raw_ko": "흐으으…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すっ", "ko": "그냥", "raw_ko": "그냥…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すっと", "ko": "천천히", "raw_ko": "천천히", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すべすべ", "ko": "부드러운 느낌", "raw_ko": "부드러운 느낌", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すやすや", "ko": "잘 자요.", "raw_ko": "잘 자요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すんっ", "ko": "으음", "raw_ko": "으음…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "すーっ", "ko": "으으", "raw_ko": "으으…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずぅん", "ko": "즈운", "raw_ko": "즈운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずきずき", "ko": "쿠쿠쿠", "raw_ko": "쿠쿠쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずきっ", "ko": "즈키っ", "raw_ko": "즈키っ", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ずきゅーん", "ko": "즈키윤", "raw_ko": "즈키윤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずきん", "ko": "즈킨", "raw_ko": "즈킨", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずさっ", "ko": "지사쿠", "raw_ko": "지사쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずしゃっ", "ko": "쉿", "raw_ko": "쉿!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずずず", "ko": "즈즈즈", "raw_ko": "즈즈즈", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずずっ", "ko": "저저저", "raw_ko": "저저저…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずっ", "ko": "계속 그렇게", "raw_ko": "계속 그렇게…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずどん", "ko": "주동", "raw_ko": "주동", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずどーん", "ko": "쿠쿠ん", "raw_ko": "쿠쿠ん", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ずばっ", "ko": "정말이지", "raw_ko": "정말이지…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずばん", "ko": "줴반", "raw_ko": "줴반", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずるずる", "ko": "천천히, 조금씩", "raw_ko": "천천히, 조금씩", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ずーん", "ko": "땅", "raw_ko": "땅…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "そわそわ", "ko": "너무나도 불안해", "raw_ko": "너무나도 불안해", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぞくぞく", "ko": "소름이 돋는다.", "raw_ko": "소름이 돋는다.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぞくっ", "ko": "소름이 돋는다.", "raw_ko": "소름이 돋는다.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぞっ", "ko": "소름이 돋는다.", "raw_ko": "소름이 돋는다.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぞわっ", "ko": "으스스", "raw_ko": "으스스…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "たたた", "ko": "타타타", "raw_ko": "타타타", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "たったった", "ko": "그저 그런 것뿐이야.", "raw_ko": "그저 그런 것뿐이야.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "だだだ", "ko": "다다다", "raw_ko": "다다다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "だっ", "ko": "그냥 그렇게요.", "raw_ko": "그냥 그렇게요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちかちか", "ko": "빛바랜", "raw_ko": "빛바랜", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちゃりん", "ko": "찰린", "raw_ko": "찰린", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちゅう", "ko": "중", "raw_ko": "중", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちゅっ", "ko": "취", "raw_ko": "취", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちゅー", "ko": "취우", "raw_ko": "취우", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちらちら", "ko": "반복적으로", "raw_ko": "반복적으로", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちらっ", "ko": "흘러내리다", "raw_ko": "흘러내리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちりん", "ko": "찌린", "raw_ko": "찌린", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちん", "ko": "참", "raw_ko": "참", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ちーん", "ko": "찌잉", "raw_ko": "찌잉", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "つやつや", "ko": "광택이 나는 것", "raw_ko": "광택이 나는 것", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "つるつる", "ko": "매끄럽다", "raw_ko": "매끄럽다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "つん", "ko": "츠ん", "raw_ko": "츠ん", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "てってれー", "ko": "테테레ー", "raw_ko": "테테레ー", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ででん", "ko": "데데ん", "raw_ko": "데데ん", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "でれ", "ko": "데레", "raw_ko": "데레", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "とぅくん", "ko": "토쿤", "raw_ko": "토쿤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "とことこ", "ko": "자, 그만해요.", "raw_ko": "자, 그만해요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "とんっ", "ko": "땡", "raw_ko": "땡!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "とんとん", "ko": "탁탁", "raw_ko": "탁탁", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どかん", "ko": "쾅", "raw_ko": "쾅!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どかーん", "ko": "뭐야", "raw_ko": "뭐야…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どきっ", "ko": "놀랐어.", "raw_ko": "놀랐어.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どきどき", "ko": "흥분되는 순간이에요.", "raw_ko": "흥분되는 순간이에요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どくどく", "ko": "쿠쿠쿠", "raw_ko": "쿠쿠쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どくん", "ko": "두쿤", "raw_ko": "두쿤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どごぉ", "ko": "도고오", "raw_ko": "도고오", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どごーん", "ko": "도고ーン", "raw_ko": "도고ーン", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "どさっ", "ko": "덜사", "raw_ko": "덜사", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どすっ", "ko": "어쩐지", "raw_ko": "어쩐지…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どすん", "ko": "아프다.", "raw_ko": "아프다.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どたばた", "ko": "바쁘게 움직이다", "raw_ko": "바쁘게 움직이다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どたん", "ko": "덴탄", "raw_ko": "덴탄", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どどど", "ko": "도도도도", "raw_ko": "도도도도", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どどん", "ko": "도도도", "raw_ko": "도도도", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どん", "ko": "던", "raw_ko": "던", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "どーん", "ko": "뭐야", "raw_ko": "뭐야…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "にこにこ", "ko": "미소를 지으며", "raw_ko": "미소를 지으며", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "にっこり", "ko": "미소를 지으며", "raw_ko": "미소를 지으며", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "にまっ", "ko": "니마쿠", "raw_ko": "니마쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "にまにま", "ko": "으스스한 표정", "raw_ko": "으스스한 표정", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "にやにや", "ko": "웃는 얼굴", "raw_ko": "웃는 얼굴", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぬるぬる", "ko": "끈적끈적", "raw_ko": "끈적끈적", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "はっと", "ko": "깜짝이야.", "raw_ko": "깜짝이야.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばきっ", "ko": "바키쿠", "raw_ko": "바키쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばきばき", "ko": "쩝쩝", "raw_ko": "쩝쩝", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばしっ", "ko": "땡", "raw_ko": "땡!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばたっ", "ko": "바탁", "raw_ko": "바탁", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばたばた", "ko": "바바바타", "raw_ko": "바바바타", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばたん", "ko": "뛰어내리다", "raw_ko": "뛰어내리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばちん", "ko": "바친", "raw_ko": "바친", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばばん", "ko": "바반", "raw_ko": "바반", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばん", "ko": "반", "raw_ko": "반", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ばーん", "ko": "뽕", "raw_ko": "뽕!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱぁっ", "ko": "와아", "raw_ko": "와아!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱくっ", "ko": "파쿠쿠", "raw_ko": "파쿠쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱくぱく", "ko": "푸르르르", "raw_ko": "푸르르르", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱさぱさ", "ko": "삐걱삐걱", "raw_ko": "삐걱삐걱", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱたっ", "ko": "파타쿠", "raw_ko": "파타쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱたぱた", "ko": "파타파타", "raw_ko": "파타파타", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱちっ", "ko": "파치쿠", "raw_ko": "파치쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱちぱち", "ko": "파치파치", "raw_ko": "파치파치", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱちん", "ko": "파친", "raw_ko": "파친", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱっ", "ko": "파치", "raw_ko": "파치", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱん", "ko": "판", "raw_ko": "판", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぱーん", "ko": "판", "raw_ko": "판", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ひそひそ", "ko": "조용히, 속삭이듯이", "raw_ko": "조용히, 속삭이듯이", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ひやっ", "ko": "으아악", "raw_ko": "으아악", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ひやひや", "ko": "으아아", "raw_ko": "으아아…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ひゅっ", "ko": "흠", "raw_ko": "흠…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ひゅー", "ko": "으하하", "raw_ko": "으하하", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びくっ", "ko": "뻐끔", "raw_ko": "뻐끔", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びくびく", "ko": "떨리기 시작했어요.", "raw_ko": "떨리기 시작했어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びくり", "ko": "떨리다", "raw_ko": "떨리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びしっ", "ko": "딱", "raw_ko": "딱!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びしょびしょ", "ko": "흠뻑", "raw_ko": "흠뻑", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びたん", "ko": "비탄", "raw_ko": "비탄", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びゅっ", "ko": "바이쿠", "raw_ko": "바이쿠!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びゅーん", "ko": "뿌우운", "raw_ko": "뿌우운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "びよーん", "ko": "비요운", "raw_ko": "비요운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴかっ", "ko": "완벽해요", "raw_ko": "완벽해요!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴかぴか", "ko": "매끄럽다", "raw_ko": "매끄럽다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴこん", "ko": "피콘", "raw_ko": "피콘", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴしゃっ", "ko": "딱", "raw_ko": "딱!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴしゃん", "ko": "딸깍", "raw_ko": "딸깍", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴたっ", "ko": "멈춰라.", "raw_ko": "멈춰라.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴたり", "ko": "맞아요.", "raw_ko": "맞아요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴっ", "ko": "피쿠", "raw_ko": "피쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴぴっ", "ko": "피피쉬", "raw_ko": "피피쉬", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴょん", "ko": "피용", "raw_ko": "피용", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴょんぴょん", "ko": "피용피용", "raw_ko": "피용피용", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴろりん", "ko": "피로린", "raw_ko": "피로린", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴんぽん", "ko": "핑푹", "raw_ko": "핑푹", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴんぽーん", "ko": "핑톤", "raw_ko": "핑톤", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぴーっ", "ko": "피이", "raw_ko": "피이!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ふらっ", "ko": "ふらっ", "raw_ko": "ふらっ", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ふらふら", "ko": "흔들리는 듯한", "raw_ko": "흔들리는 듯한", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ふるふる", "ko": "떨리다", "raw_ko": "떨리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ふわっ", "ko": "와우", "raw_ko": "와우!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ふわふわ", "ko": "흐물흐물", "raw_ko": "흐물흐물", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶぉん", "ko": "부오ン", "raw_ko": "부오ン", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ぶつぶつ", "ko": "불평하다/불만을 표현하다", "raw_ko": "불평하다/불만을 표현하다", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "meta_explanation"}
+{"ja": "ぶるぶる", "ko": "떨리다", "raw_ko": "떨리다", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶるん", "ko": "떨림", "raw_ko": "떨림", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶんぶん", "ko": "훔훔", "raw_ko": "훔훔", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶーっ", "ko": "푸우~", "raw_ko": "푸우~", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶーぶー", "ko": "푸푸", "raw_ko": "푸푸", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぶーん", "ko": "푸운", "raw_ko": "푸운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷいっ", "ko": "푸이쿠", "raw_ko": "푸이쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷっぷー", "ko": "푸푸", "raw_ko": "푸푸", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷにっ", "ko": "푸니쿠", "raw_ko": "푸니쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷにぷに", "ko": "푸니푸니", "raw_ko": "푸니푸니", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷるぷる", "ko": "푸르푸르", "raw_ko": "푸르푸르", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷるるる", "ko": "푸루루루", "raw_ko": "푸루루루", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷるん", "ko": "푸른", "raw_ko": "푸른", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷるんっ", "ko": "푸른", "raw_ko": "푸른!", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぷんぷん", "ko": "푼푼", "raw_ko": "푼푼", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "へとへと", "ko": "엉망진창", "raw_ko": "엉망진창", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "べたべた", "ko": "끈적끈적", "raw_ko": "끈적끈적", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "べらべら", "ko": "말도 안 되는 소리", "raw_ko": "말도 안 되는 소리", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺこぺこ", "ko": "페코페코", "raw_ko": "페코페코", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺしっ", "ko": "닫기", "raw_ko": "닫기", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺたっ", "ko": "페타쿠", "raw_ko": "페타쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺたぺた", "ko": "페타페타", "raw_ko": "페타페타", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺちゃ", "ko": "페차", "raw_ko": "페차", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺちゃくちゃ", "ko": "엉망진창", "raw_ko": "엉망진창", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺちん", "ko": "페친", "raw_ko": "페친", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺらぺら", "ko": "허술한/쓸모없는", "raw_ko": "허술한/쓸모없는", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺろっ", "ko": "페로쿠", "raw_ko": "페로쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぺろぺろ", "ko": "페로페로", "raw_ko": "페로페로", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ほかほか", "ko": "따뜻해요.", "raw_ko": "따뜻해요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼかん", "ko": "흐릿한/불분명한", "raw_ko": "흐릿한/불분명한", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼきっ", "ko": "뿌직", "raw_ko": "뿌직", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼこっ", "ko": "바보 같은 것들", "raw_ko": "바보 같은 것들…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼこん", "ko": "바보 같은 것들", "raw_ko": "바보 같은 것들", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼそっ", "ko": "조용히", "raw_ko": "조용히…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼそぼそ", "ko": "흐릿한 목소리", "raw_ko": "흐릿한 목소리", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼっ", "ko": "브로크", "raw_ko": "브로크", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼよん", "ko": "보양", "raw_ko": "보양", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼろっ", "ko": "허접한 것들", "raw_ko": "허접한 것들…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼろぼろ", "ko": "너덜너덜한 상태", "raw_ko": "너덜너덜한 상태", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼん", "ko": "보ん", "raw_ko": "보ん", "bucket": "stem", "category": "sfx_hira", "kept": false, "reason": "residual_ja_or_han"}
+{"ja": "ぼーっ", "ko": "멍하니", "raw_ko": "멍하니…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぼーん", "ko": "부운", "raw_ko": "부운", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽかぽか", "ko": "따뜻한 느낌", "raw_ko": "따뜻한 느낌", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽかん", "ko": "놀랐어요.", "raw_ko": "놀랐어요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽたっ", "ko": "뿌얘", "raw_ko": "뿌얘", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽたぽた", "ko": "푸타푸타", "raw_ko": "푸타푸타", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽっ", "ko": "포크", "raw_ko": "포크", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽつぽつ", "ko": "조금씩", "raw_ko": "조금씩", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽつん", "ko": "하나뿐이에요.", "raw_ko": "하나뿐이에요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽよん", "ko": "포양", "raw_ko": "포양", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽろっ", "ko": "포로쿠", "raw_ko": "포로쿠", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽろぽろ", "ko": "덜컥덜컥", "raw_ko": "덜컥덜컥", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽわ", "ko": "포와", "raw_ko": "포와", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽわぽわ", "ko": "푸와푸와", "raw_ko": "푸와푸와", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽん", "ko": "퐁", "raw_ko": "퐁", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽんっ", "ko": "퐁", "raw_ko": "퐁", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽんぽこ", "ko": "폰폰코", "raw_ko": "폰폰코", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ぽんぽん", "ko": "퐁퐁", "raw_ko": "퐁퐁", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "むかむか", "ko": "멀리서", "raw_ko": "멀리서…", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "むにゃむにゃ", "ko": "무니야무니야", "raw_ko": "무니야무니야", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "めそめそ", "ko": "울먹이며", "raw_ko": "울먹이며", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "めらめら", "ko": "타오르는 듯한", "raw_ko": "타오르는 듯한", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もくもく", "ko": "무무무", "raw_ko": "무무무", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もぐもぐ", "ko": "삐걱삐걱", "raw_ko": "삐걱삐걱", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もじもじ", "ko": "불편해하는 것 같아요.", "raw_ko": "불편해하는 것 같아요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もちもち", "ko": "부드럽고 촉촉한", "raw_ko": "부드럽고 촉촉한", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もふもふ", "ko": "푸푸푸", "raw_ko": "푸푸푸", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "もやもや", "ko": "흐릿하고 불분명한 것들", "raw_ko": "흐릿하고 불분명한 것들", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "ゆらゆら", "ko": "흔들리며", "raw_ko": "흔들리며", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "りんりん", "ko": "링링", "raw_ko": "링링", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "るんるん", "ko": "기분이 좋아요.", "raw_ko": "기분이 좋아요.", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "わいわい", "ko": "잡담들", "raw_ko": "잡담들", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "わくわく", "ko": "기대되는 순간", "raw_ko": "기대되는 순간", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "わんわん", "ko": "우르르", "raw_ko": "우르르", "bucket": "stem", "category": "sfx_hira", "kept": true, "reason": "ok"}
+{"ja": "OK", "ko": "알겠습니다.", "raw_ko": "알겠습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あせった", "ko": "당황스러워요.", "raw_ko": "당황스러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あそこ", "ko": "저곳", "raw_ko": "저곳", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あっち", "ko": "저쪽에요.", "raw_ko": "저쪽에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あつい", "ko": "뜨거워요.", "raw_ko": "뜨거워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あぶない", "ko": "위험해요", "raw_ko": "위험해요", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "あほ", "ko": "바보야", "raw_ko": "바보야", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありえない", "ko": "말도 안 되는 일이야.", "raw_ko": "말도 안 되는 일이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがと", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがとう", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがとうございます", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがとうな", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがとうね", "ko": "고마워요.", "raw_ko": "고마워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ありがとー", "ko": "고마워요.", "raw_ko": "고마워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いいけど", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いい感じ", "ko": "좋은 느낌이에요.", "raw_ko": "좋은 느낌이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いこう", "ko": "가자.", "raw_ko": "가자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いそいで", "ko": "서둘러야 해요.", "raw_ko": "서둘러야 해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いたい", "ko": "고통스러워요.", "raw_ko": "고통스러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いただきます", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いってきます", "ko": "가겠습니다.", "raw_ko": "가겠습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いってらっしゃい", "ko": "잘 가세요.", "raw_ko": "잘 가세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いつ", "ko": "언제", "raw_ko": "언제", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "いらっしゃいませ", "ko": "어서 오세요.", "raw_ko": "어서 오세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うざい", "ko": "짜증나는", "raw_ko": "짜증나는", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うそ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うまい", "ko": "잘해요.", "raw_ko": "잘해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うまいな", "ko": "잘했어.", "raw_ko": "잘했어.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うるさい", "ko": "시끄러워요.", "raw_ko": "시끄러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "うれしい", "ko": "기쁘네요.", "raw_ko": "기쁘네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おいしい", "ko": "맛있어요.", "raw_ko": "맛있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おかえり", "ko": "잘 돌아왔어요.", "raw_ko": "잘 돌아왔어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おかえりなさい", "ko": "잘 돌아왔어요.", "raw_ko": "잘 돌아왔어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おかしいな", "ko": "이상하네요.", "raw_ko": "이상하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おちついて", "ko": "진정하세요.", "raw_ko": "진정하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おっけー", "ko": "좋아요.", "raw_ko": "좋아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おつかれ", "ko": "정말 힘들었어요.", "raw_ko": "정말 힘들었어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おねがい", "ko": "부탁이에요.", "raw_ko": "부탁이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おはよう", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おはようございます", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おはよー", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おめでとう", "ko": "축하해요!", "raw_ko": "축하해요!", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おめでとうございます", "ko": "축하합니다.", "raw_ko": "축하합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おやすみ", "ko": "잘 자요.", "raw_ko": "잘 자요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おやすみなさい", "ko": "잘 자세요.", "raw_ko": "잘 자세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "おわった", "ko": "끝났어요.", "raw_ko": "끝났어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お任せ", "ko": "걱정하지 마세요. 전부 맡겨주세요.", "raw_ko": "걱정하지 마세요. 전부 맡겨주세요.", "bucket": "exact", "category": "short_phrase", "kept": false, "reason": "too_long_or_explanation"}
+{"ja": "お先に", "ko": "먼저 가겠습니다.", "raw_ko": "먼저 가겠습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お大事に", "ko": "꼭 잘 챙겨주세요.", "raw_ko": "꼭 잘 챙겨주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お待たせ", "ko": "오랫동안 기다리셨군요.", "raw_ko": "오랫동안 기다리셨군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お待たせしました", "ko": "오랫동안 기다리게 해서 죄송합니다.", "raw_ko": "오랫동안 기다리게 해서 죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お気をつけて", "ko": "조심하세요.", "raw_ko": "조심하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お疲れ", "ko": "피곤하네요.", "raw_ko": "피곤하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お疲れ様", "ko": "피곤하셨나요?", "raw_ko": "피곤하셨나요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お疲れ様です", "ko": "피곤하셨나요?", "raw_ko": "피곤하셨나요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お腹すいた", "ko": "배가 고프다.", "raw_ko": "배가 고프다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お見事", "ko": "잘했어요!", "raw_ko": "잘했어요!", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お邪魔します", "ko": "방해가 되지 않도록, 잠시만 기다려 주세요.", "raw_ko": "방해가 되지 않도록, 잠시만 기다려 주세요.", "bucket": "exact", "category": "short_phrase", "kept": false, "reason": "too_long_or_explanation"}
+{"ja": "お願い", "ko": "부탁드립니다.", "raw_ko": "부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お願いします", "ko": "부탁드립니다.", "raw_ko": "부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "お願いしますね", "ko": "부탁드립니다.", "raw_ko": "부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かえろう", "ko": "돌아가자.", "raw_ko": "돌아가자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かっこいい", "ko": "멋지다.", "raw_ko": "멋지다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かなしい", "ko": "슬프다", "raw_ko": "슬프다", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かわいい", "ko": "귀여워요.", "raw_ko": "귀여워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かわいいね", "ko": "귀여워요.", "raw_ko": "귀여워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "かんぺき", "ko": "반드시 해야 할 일입니다.", "raw_ko": "반드시 해야 할 일입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "がんばって", "ko": "노력해 봐요.", "raw_ko": "노력해 봐요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "がんばります", "ko": "노력할게요.", "raw_ko": "노력할게요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "きれい", "ko": "아름답다.", "raw_ko": "아름답다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ここ", "ko": "여기", "raw_ko": "여기", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "こっち", "ko": "이쪽", "raw_ko": "이쪽", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "こっち来て", "ko": "이쪽으로 오세요.", "raw_ko": "이쪽으로 오세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "こわい", "ko": "무서워요.", "raw_ko": "무서워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "こんにちは", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "こんばんは", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごちそうさま", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごちそうさまでした", "ko": "정말 감사합니다.", "raw_ko": "정말 감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごめん", "ko": "미안해요.", "raw_ko": "미안해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごめんなさい", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごめんね", "ko": "미안해요.", "raw_ko": "미안해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ごめんよ", "ko": "미안해요.", "raw_ko": "미안해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ご苦労様", "ko": "고생하셨습니다.", "raw_ko": "고생하셨습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さいあく", "ko": "사이아쿠", "raw_ko": "사이아쿠", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さいこう", "ko": "새로운 시작이에요.", "raw_ko": "새로운 시작이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さすが", "ko": "역시 그렇군요.", "raw_ko": "역시 그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さむい", "ko": "무섭다", "raw_ko": "무섭다", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さようなら", "ko": "안녕히 계세요.", "raw_ko": "안녕히 계세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "さよなら", "ko": "안녕히 계세요.", "raw_ko": "안녕히 계세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "しらない", "ko": "모르겠어요.", "raw_ko": "모르겠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "じゃあね", "ko": "그럼, 안녕.", "raw_ko": "그럼, 안녕.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "じゃね", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すいません", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すげぇ", "ko": "정말 대단해요.", "raw_ko": "정말 대단해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すげー", "ko": "정말 대단해요.", "raw_ko": "정말 대단해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すごい", "ko": "정말 대단해요.", "raw_ko": "정말 대단해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すごいじゃん", "ko": "정말 대단하네요.", "raw_ko": "정말 대단하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すごいな", "ko": "정말 대단하네요.", "raw_ko": "정말 대단하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すごいね", "ko": "정말 대단하네요.", "raw_ko": "정말 대단하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すごいよ", "ko": "정말 대단해요.", "raw_ko": "정말 대단해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すまない", "ko": "미안해요.", "raw_ko": "미안해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すまん", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "すみません", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ずるい", "ko": "속임수를 쓰는 사람들", "raw_ko": "속임수를 쓰는 사람들", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ずるいよ", "ko": "그건 너무 나쁜 짓이야.", "raw_ko": "그건 너무 나쁜 짓이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうかも", "ko": "그럴 수도 있겠네요.", "raw_ko": "그럴 수도 있겠네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうじゃない", "ko": "그렇지 않아요.", "raw_ko": "그렇지 않아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうだね", "ko": "그렇죠.", "raw_ko": "그렇죠.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうだよ", "ko": "그렇죠.", "raw_ko": "그렇죠.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうですか", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうなの", "ko": "그렇죠.", "raw_ko": "그렇죠.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そうなんですか", "ko": "그렇군요.", "raw_ko": "그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そこ", "ko": "그곳입니다.", "raw_ko": "그곳입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "そっち", "ko": "그쪽으로요.", "raw_ko": "그쪽으로요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たしかに", "ko": "확실히 그렇습니다.", "raw_ko": "확실히 그렇습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たすかった", "ko": "도와줄 수 있었습니다.", "raw_ko": "도와줄 수 있었습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たすけて", "ko": "도와주세요.", "raw_ko": "도와주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ただいま", "ko": "지금은요.", "raw_ko": "지금은요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たのしい", "ko": "즐거운 시간이에요.", "raw_ko": "즐거운 시간이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たのしみ", "ko": "즐거워요.", "raw_ko": "즐거워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "たのむ", "ko": "부탁이에요.", "raw_ko": "부탁이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "だれ", "ko": "누구", "raw_ko": "누구", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ちがう", "ko": "그렇지 않아요.", "raw_ko": "그렇지 않아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ちがうよ", "ko": "그렇지 않아요.", "raw_ko": "그렇지 않아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ちょっと待って", "ko": "잠시만요.", "raw_ko": "잠시만요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "つかれた", "ko": "너무 힘들어서…", "raw_ko": "너무 힘들어서…", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "つめたい", "ko": "추워요.", "raw_ko": "추워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "てれる", "ko": "테레루", "raw_ko": "테레루", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どういうこと", "ko": "무슨 뜻인가요?", "raw_ko": "무슨 뜻인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どういたしまして", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どうした", "ko": "무슨 일이야?", "raw_ko": "무슨 일이야?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どうしたの", "ko": "무슨 일이 있었나요?", "raw_ko": "무슨 일이 있었나요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どうして", "ko": "왜 그렇게 되는 걸까요?", "raw_ko": "왜 그렇게 되는 걸까요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どうぞ", "ko": "부디요.", "raw_ko": "부디요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どこ", "ko": "어디인가요?", "raw_ko": "어디인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どこ行くの", "ko": "어디로 가는 거야?", "raw_ko": "어디로 가는 거야?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "どんまい", "ko": "다음에요.", "raw_ko": "다음에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "なぜ", "ko": "왜냐하면…", "raw_ko": "왜냐하면…", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "なんだって", "ko": "도대체 무엇인가요?", "raw_ko": "도대체 무엇인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "なんで", "ko": "왜 그렇게 되는 걸까요?", "raw_ko": "왜 그렇게 되는 걸까요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ねむい", "ko": "너무 졸려요.", "raw_ko": "너무 졸려요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "はずかしい", "ko": "부끄러워요.", "raw_ko": "부끄러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "はやく", "ko": "빨리요.", "raw_ko": "빨리요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ばいばい", "ko": "안녕하세요.", "raw_ko": "안녕하세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ばか", "ko": "바보야", "raw_ko": "바보야", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ばっちり", "ko": "정말 잘 해냈어.", "raw_ko": "정말 잘 해냈어.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ひどい", "ko": "정말 끔찍해요.", "raw_ko": "정말 끔찍해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ひどいよ", "ko": "정말 끔찍해요.", "raw_ko": "정말 끔찍해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "びっくりした", "ko": "정말 놀랐어요.", "raw_ko": "정말 놀랐어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ほっとした", "ko": "안도했다.", "raw_ko": "안도했다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "まかせて", "ko": "맡겨주세요.", "raw_ko": "맡겨주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "まさか", "ko": "설마…", "raw_ko": "설마…", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "まずい", "ko": "끔찍해요.", "raw_ko": "끔찍해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "またね", "ko": "그럼, 다음에 봐요.", "raw_ko": "그럼, 다음에 봐요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "また明日", "ko": "그리고 내일도 마찬가지입니다.", "raw_ko": "그리고 내일도 마찬가지입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "もうダメ", "ko": "이제는 더 이상 안 됩니다.", "raw_ko": "이제는 더 이상 안 됩니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "もちろん", "ko": "물론입니다.", "raw_ko": "물론입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やっぱ", "ko": "역시 그렇군요.", "raw_ko": "역시 그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やっぱり", "ko": "역시 그렇군요.", "raw_ko": "역시 그렇군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やばい", "ko": "위험해요.", "raw_ko": "위험해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やばいよ", "ko": "위험해요.", "raw_ko": "위험해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やめよう", "ko": "그만두자.", "raw_ko": "그만두자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "やるじゃん", "ko": "할 수 있잖아요.", "raw_ko": "할 수 있잖아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ゆっくり", "ko": "천천히", "raw_ko": "천천히", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よかった", "ko": "잘됐네요.", "raw_ko": "잘됐네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よかったね", "ko": "잘했어.", "raw_ko": "잘했어.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よかったー", "ko": "잘됐어요!", "raw_ko": "잘됐어요!", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よろしく", "ko": "부탁드립니다.", "raw_ko": "부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よろしくお願いします", "ko": "부디 잘 부탁드립니다.", "raw_ko": "부디 잘 부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "よろしくね", "ko": "부탁드립니다.", "raw_ko": "부탁드립니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "りょうかい", "ko": "리요카이", "raw_ko": "리요카이", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わかった", "ko": "이해했습니다.", "raw_ko": "이해했습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わからない", "ko": "모르겠어요.", "raw_ko": "모르겠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わかりました", "ko": "이해했습니다.", "raw_ko": "이해했습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わかります", "ko": "이해합니다.", "raw_ko": "이해합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わかりません", "ko": "모르겠습니다.", "raw_ko": "모르겠습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "わすれた", "ko": "잊어버렸어요.", "raw_ko": "잊어버렸어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "アホ", "ko": "바보야", "raw_ko": "바보야", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ウソ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "オッケー", "ko": "오케이.", "raw_ko": "오케이.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "サンキュー", "ko": "감사합니다.", "raw_ko": "감사합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ドンマイ", "ko": "그만해요.", "raw_ko": "그만해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "バイバイ", "ko": "안녕히 계세요.", "raw_ko": "안녕히 계세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "バカ", "ko": "바카", "raw_ko": "바카", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "バッチリ", "ko": "맞아요.", "raw_ko": "맞아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ファイト", "ko": "파이트", "raw_ko": "파이트", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "マジ", "ko": "진짜야.", "raw_ko": "진짜야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "マズい", "ko": "위험해요.", "raw_ko": "위험해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ムリ", "ko": "무리", "raw_ko": "무리", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "ヤバい", "ko": "위험해요.", "raw_ko": "위험해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "了解", "ko": "이해되었습니다.", "raw_ko": "이해되었습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "任せて", "ko": "맡겨주세요.", "raw_ko": "맡겨주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "何してるの", "ko": "무엇을 하고 있는 거야?", "raw_ko": "무엇을 하고 있는 거야?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "何だって", "ko": "무엇이든 괜찮아요.", "raw_ko": "무엇이든 괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "信じられない", "ko": "믿을 수 없어요.", "raw_ko": "믿을 수 없어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "元気", "ko": "힘내세요.", "raw_ko": "힘내세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "冷たい", "ko": "차가운", "raw_ko": "차가운", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "分かった", "ko": "이해했습니다.", "raw_ko": "이해했습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "分からない", "ko": "모르겠어요.", "raw_ko": "모르겠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "分かりました", "ko": "이해했습니다.", "raw_ko": "이해했습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "助かった", "ko": "도움을 받았어요.", "raw_ko": "도움을 받았어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "助かったー", "ko": "도와줘서 고마워요.", "raw_ko": "도와줘서 고마워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "助けて", "ko": "도와주세요.", "raw_ko": "도와주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "勿論", "ko": "물론입니다.", "raw_ko": "물론입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "危ない", "ko": "위험해요.", "raw_ko": "위험해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "可愛い", "ko": "귀여워요.", "raw_ko": "귀여워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "問題ない", "ko": "문제없습니다.", "raw_ko": "문제없습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "喉乾いた", "ko": "목이 마르다", "raw_ko": "목이 마르다", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "嘘だ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "嘘だろ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "嘘でしょ", "ko": "거짓말이야.", "raw_ko": "거짓말이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "変だな", "ko": "이상하네요.", "raw_ko": "이상하네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "大丈夫", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "大丈夫か", "ko": "괜찮나요?", "raw_ko": "괜찮나요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "大丈夫だよ", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "失礼しました", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "失礼します", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "始めよう", "ko": "시작해보자.", "raw_ko": "시작해보자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "嬉しい", "ko": "기쁘네요.", "raw_ko": "기쁘네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "存じません", "ko": "모르겠습니다.", "raw_ko": "모르겠습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "安心して", "ko": "걱정하지 마세요.", "raw_ko": "걱정하지 마세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "完璧", "ko": "완벽해요.", "raw_ko": "완벽해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "寒い", "ko": "추운", "raw_ko": "추운", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "寝て", "ko": "잠을 자고 있어요.", "raw_ko": "잠을 자고 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "帰ろう", "ko": "돌아가자.", "raw_ko": "돌아가자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "平気", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "座って", "ko": "앉아 있어요.", "raw_ko": "앉아 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "当然", "ko": "물론입니다.", "raw_ko": "물론입니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "待って", "ko": "잠시만 기다려 주세요.", "raw_ko": "잠시만 기다려 주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "待て", "ko": "잠깐만요.", "raw_ko": "잠깐만요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "忘れた", "ko": "잊어버렸어요.", "raw_ko": "잊어버렸어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "怖い", "ko": "무섭다", "raw_ko": "무섭다", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "怖かった", "ko": "무서웠어요.", "raw_ko": "무서웠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "急いで", "ko": "서둘러요.", "raw_ko": "서둘러요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "恥ずかしい", "ko": "부끄러워요.", "raw_ko": "부끄러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "悪いね", "ko": "미안해요.", "raw_ko": "미안해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "悪かった", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "悲しい", "ko": "슬픔이에요.", "raw_ko": "슬픔이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "早く", "ko": "빨리요.", "raw_ko": "빨리요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "最悪", "ko": "정말 최악이야.", "raw_ko": "정말 최악이야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "最高", "ko": "최고", "raw_ko": "최고", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "期待してる", "ko": "기대하고 있어요.", "raw_ko": "기대하고 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "本当", "ko": "정말이에요.", "raw_ko": "정말이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "本当か", "ko": "정말인가요?", "raw_ko": "정말인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "本当ですか", "ko": "정말인가요?", "raw_ko": "정말인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "本当に", "ko": "정말로요.", "raw_ko": "정말로요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "来て", "ko": "오세요.", "raw_ko": "오세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "楽しい", "ko": "즐거워요.", "raw_ko": "즐거워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "楽しみ", "ko": "기대되네요.", "raw_ko": "기대되네요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "構わない", "ko": "괜찮아요.", "raw_ko": "괜찮아요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "止まれ", "ko": "멈춰 주세요.", "raw_ko": "멈춰 주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "気にしないで", "ko": "신경 쓰지 마세요.", "raw_ko": "신경 쓰지 마세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "気をつけて", "ko": "조심해 주세요.", "raw_ko": "조심해 주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "流石", "ko": "정말 대단하군요.", "raw_ko": "정말 대단하군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "無理", "ko": "무리야.", "raw_ko": "무리야.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "無理だよ", "ko": "불가능해요.", "raw_ko": "불가능해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "焦った", "ko": "당황스러워요.", "raw_ko": "당황스러워요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "照れる", "ko": "부끄러워서 얼굴이 붉어졌어요.", "raw_ko": "부끄러워서 얼굴이 붉어졌어요.", "bucket": "exact", "category": "short_phrase", "kept": false, "reason": "too_long_or_explanation"}
+{"ja": "熱い", "ko": "뜨거운", "raw_ko": "뜨거운", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "申し訳ありません", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "申し訳ない", "ko": "죄송합니다.", "raw_ko": "죄송합니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "疲れた", "ko": "피곤해요.", "raw_ko": "피곤해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "痛い", "ko": "아픕니다.", "raw_ko": "아픕니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "痛かった", "ko": "아팠어요.", "raw_ko": "아팠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "眠い", "ko": "졸린다.", "raw_ko": "졸린다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "知ってる", "ko": "알고 있어요.", "raw_ko": "알고 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "知らない", "ko": "모르겠어요.", "raw_ko": "모르겠어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "知りません", "ko": "모릅니다.", "raw_ko": "모릅니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "確かに", "ko": "확실히 그렇습니다.", "raw_ko": "확실히 그렇습니다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "立って", "ko": "일어나세요.", "raw_ko": "일어나세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "終わった", "ko": "끝났어요.", "raw_ko": "끝났어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "絶対無理", "ko": "절대로 불가능해요.", "raw_ko": "절대로 불가능해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "綺麗", "ko": "아름답다.", "raw_ko": "아름답다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "美味しい", "ko": "맛있어요.", "raw_ko": "맛있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "聞いて", "ko": "듣고 있어요.", "raw_ko": "듣고 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "腹減った", "ko": "배가 고프다.", "raw_ko": "배가 고프다.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "落ち着いて", "ko": "진정해요.", "raw_ko": "진정해요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "行くよ", "ko": "갈게요.", "raw_ko": "갈게요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "行こう", "ko": "가자.", "raw_ko": "가자.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "見せて", "ko": "보여주세요.", "raw_ko": "보여주세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "見て", "ko": "보세요.", "raw_ko": "보세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "見事", "ko": "정말 멋지군요.", "raw_ko": "정말 멋지군요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "覚えてる", "ko": "기억하고 있어요.", "raw_ko": "기억하고 있어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "誰", "ko": "누구인가요?", "raw_ko": "누구인가요?", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "起きて", "ko": "일어나세요.", "raw_ko": "일어나세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "違う", "ko": "틀렸어요.", "raw_ko": "틀렸어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "違うよ", "ko": "아니에요.", "raw_ko": "아니에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "静かに", "ko": "조용히", "raw_ko": "조용히", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "頑張って", "ko": "노력해보세요.", "raw_ko": "노력해보세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "頑張ります", "ko": "노력할게요.", "raw_ko": "노력할게요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "頼む", "ko": "부탁이에요.", "raw_ko": "부탁이에요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "頼んだよ", "ko": "부탁했어요.", "raw_ko": "부탁했어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "食べて", "ko": "먹어보세요.", "raw_ko": "먹어보세요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "飲んで", "ko": "마시기", "raw_ko": "마시기", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "馬鹿", "ko": "바보야", "raw_ko": "바보야", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "驚いた", "ko": "놀랐어요.", "raw_ko": "놀랐어요.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
+{"ja": "黙れ", "ko": "닥쳐라.", "raw_ko": "닥쳐라.", "bucket": "exact", "category": "short_phrase", "kept": true, "reason": "ok"}
