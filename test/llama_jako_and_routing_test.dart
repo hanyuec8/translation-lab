@@ -38,6 +38,98 @@ class _RangeMockHttpClient extends http.BaseClient {
   }
 }
 
+class _ParallelRangeMockHttpClient extends http.BaseClient {
+  final Uint8List payload;
+  final List<String?> recordedRangeHeaders;
+  final List<Uri> recordedUrls;
+  final bool supportRange;
+  final String? redirectedUrl;
+  final int? failOnceAtSegmentIndex;
+  final Set<int> _failedSegments;
+
+  _ParallelRangeMockHttpClient(
+    this.payload, {
+    required this.recordedRangeHeaders,
+    required this.recordedUrls,
+    this.supportRange = true,
+    this.redirectedUrl,
+    this.failOnceAtSegmentIndex,
+    Set<int>? failedSegments,
+  }) : _failedSegments = failedSegments ?? <int>{};
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final rangeHeader = request.headers[HttpHeaders.rangeHeader];
+    recordedRangeHeaders.add(rangeHeader);
+    recordedUrls.add(request.url);
+
+    if (!supportRange || rangeHeader == null || !rangeHeader.startsWith('bytes=')) {
+      return http.StreamedResponse(
+        Stream.value(payload),
+        HttpStatus.ok,
+        contentLength: payload.length,
+        request: request,
+      );
+    }
+
+    final parts = rangeHeader.substring(6).split('-');
+    final start = int.parse(parts[0]);
+    final end = parts.length > 1 && parts[1].isNotEmpty
+        ? int.parse(parts[1])
+        : payload.length - 1;
+    final slice = payload.sublist(start, end + 1);
+
+    final effectiveRequest = (rangeHeader == 'bytes=0-0' && redirectedUrl != null)
+        ? http.Request('GET', Uri.parse(redirectedUrl!))
+        : request;
+
+    if (failOnceAtSegmentIndex != null && rangeHeader != 'bytes=0-0') {
+      final segIdx = failOnceAtSegmentIndex!;
+      final total = payload.length;
+      const k = LlamaJaKoEngine.defaultParallelConnections;
+      final base = total ~/ k;
+      final rem = total % k;
+      var segStart = 0;
+      for (var i = 0; i < segIdx; i++) {
+        segStart += base + (i < rem ? 1 : 0);
+      }
+      if (start == segStart && !_failedSegments.contains(segIdx)) {
+        _failedSegments.add(segIdx);
+        final mid = slice.length ~/ 2;
+        Stream<List<int>> failingStream() async* {
+          yield slice.sublist(0, mid);
+          throw const SocketException('Simulated transient mid-segment drop');
+        }
+
+        return http.StreamedResponse(
+          failingStream(),
+          HttpStatus.partialContent,
+          contentLength: slice.length,
+          headers: {
+            HttpHeaders.contentRangeHeader:
+                'bytes $start-$end/${payload.length}',
+          },
+          request: effectiveRequest,
+        );
+      }
+    }
+
+    final mid = slice.length ~/ 2;
+    final chunks = slice.length > 1
+        ? [slice.sublist(0, mid), slice.sublist(mid)]
+        : [slice];
+    return http.StreamedResponse(
+      Stream.fromIterable(chunks),
+      HttpStatus.partialContent,
+      contentLength: slice.length,
+      headers: {
+        HttpHeaders.contentRangeHeader: 'bytes $start-$end/${payload.length}',
+      },
+      request: effectiveRequest,
+    );
+  }
+}
+
 class _FakeLlamaBridge implements LlamaBridge {
   LlamaDeviceProbeInfo probeResult;
   int? freeDiskBytesResult;
@@ -338,6 +430,144 @@ void main() {
       final modelDir = await engine.getModelDir(LlamaTier.tier1);
       expect(await File('${modelDir.path}/${manifest.ggufFilename}').exists(), isFalse);
       expect(await File('${modelDir.path}/${manifest.ggufFilename}.part').exists(), isFalse);
+    });
+
+    test('downloads 64 KiB payload in 6 parallel HTTP Range segments and verifies SHA-256', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('llama_parallel_6way_');
+      addTearDown(() => tmpDir.delete(recursive: true));
+
+      final payload = Uint8List.fromList(
+        List<int>.generate(64 * 1024, (i) => (i * 31 + 17) & 0xff),
+      );
+      final sha = _sha256Hex(payload);
+      final recordedRanges = <String?>[];
+      final recordedUrls = <Uri>[];
+      const cdnUrl = 'https://cdn.example.invalid/direct/model.gguf';
+
+      final engine = LlamaJaKoEngine.forTesting(
+        bridge: _FakeLlamaBridge(freeDiskBytesResult: 10 * 1024 * 1024),
+        baseDirProvider: () async => tmpDir,
+        httpClientFactory: () => _ParallelRangeMockHttpClient(
+          payload,
+          recordedRangeHeaders: recordedRanges,
+          recordedUrls: recordedUrls,
+          redirectedUrl: cdnUrl,
+        ),
+      );
+
+      final manifest = LlamaModelManifest.fromJson(
+        _sampleManifestJson(sizeBytes: payload.length, sha256: sha),
+      );
+      final progressEvents = <LlamaDownloadProgress>[];
+      final outFile = await engine.downloadWithManifest(
+        manifest: manifest,
+        ggufUrl: 'https://huggingface.invalid/resolve/main/model.gguf',
+        onProgress: progressEvents.add,
+        parallelMinBytes: 1024,
+      );
+
+      expect(recordedRanges.first, 'bytes=0-0');
+      final workerRanges = recordedRanges.skip(1).toList();
+      expect(workerRanges.length, LlamaJaKoEngine.defaultParallelConnections);
+      for (final h in workerRanges) {
+        expect(h, matches(RegExp(r'^bytes=\d+-\d+$')));
+      }
+      // Workers hit the redirected CDN URL captured from the probe
+      expect(
+        recordedUrls.skip(1).every((u) => u.toString() == cdnUrl),
+        isTrue,
+      );
+      expect(await outFile.readAsBytes(), payload);
+      expect(
+        progressEvents.any(
+          (p) => p.message.contains('병렬 다운로드 중 (6연결') && p.message.contains('MB/s'),
+        ),
+        isTrue,
+      );
+      expect(progressEvents.any((p) => p.stage == LlamaDownloadStage.verifyingSha256), isTrue);
+      expect(progressEvents.last.stage, LlamaDownloadStage.completed);
+    });
+
+    test('falls back to single-stream download when server returns 200 OK on Range probe', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('llama_parallel_fallback_');
+      addTearDown(() => tmpDir.delete(recursive: true));
+
+      final payload = Uint8List.fromList(
+        List<int>.generate(16 * 1024, (i) => (i * 13 + 5) & 0xff),
+      );
+      final sha = _sha256Hex(payload);
+      final recordedRanges = <String?>[];
+      final recordedUrls = <Uri>[];
+
+      final engine = LlamaJaKoEngine.forTesting(
+        bridge: _FakeLlamaBridge(freeDiskBytesResult: 10 * 1024 * 1024),
+        baseDirProvider: () async => tmpDir,
+        httpClientFactory: () => _ParallelRangeMockHttpClient(
+          payload,
+          recordedRangeHeaders: recordedRanges,
+          recordedUrls: recordedUrls,
+          supportRange: false,
+        ),
+      );
+
+      final manifest = LlamaModelManifest.fromJson(
+        _sampleManifestJson(sizeBytes: payload.length, sha256: sha),
+      );
+      final progressEvents = <LlamaDownloadProgress>[];
+      final outFile = await engine.downloadWithManifest(
+        manifest: manifest,
+        ggufUrl: 'https://example.invalid/no-range.gguf',
+        onProgress: progressEvents.add,
+        parallelMinBytes: 1024,
+      );
+
+      // Probe sent bytes=0-0, got 200 OK, then fell back to single-stream GET without Range
+      expect(recordedRanges, ['bytes=0-0', null]);
+      expect(await outFile.readAsBytes(), payload);
+      expect(
+        progressEvents.any((p) => p.message.contains('병렬 다운로드 중')),
+        isFalse,
+      );
+      expect(progressEvents.last.stage, LlamaDownloadStage.completed);
+    });
+
+    test('retries transient mid-segment failure in parallel worker and completes cleanly', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('llama_parallel_retry_');
+      addTearDown(() => tmpDir.delete(recursive: true));
+
+      final payload = Uint8List.fromList(
+        List<int>.generate(64 * 1024, (i) => (i * 19 + 3) & 0xff),
+      );
+      final sha = _sha256Hex(payload);
+      final recordedRanges = <String?>[];
+      final recordedUrls = <Uri>[];
+      final failedSegments = <int>{};
+
+      final engine = LlamaJaKoEngine.forTesting(
+        bridge: _FakeLlamaBridge(freeDiskBytesResult: 10 * 1024 * 1024),
+        baseDirProvider: () async => tmpDir,
+        httpClientFactory: () => _ParallelRangeMockHttpClient(
+          payload,
+          recordedRangeHeaders: recordedRanges,
+          recordedUrls: recordedUrls,
+          failOnceAtSegmentIndex: 2,
+          failedSegments: failedSegments,
+        ),
+      );
+
+      final manifest = LlamaModelManifest.fromJson(
+        _sampleManifestJson(sizeBytes: payload.length, sha256: sha),
+      );
+      final outFile = await engine.downloadWithManifest(
+        manifest: manifest,
+        ggufUrl: 'https://example.invalid/flaky.gguf',
+        parallelMinBytes: 1024,
+      );
+
+      // 1 probe + 6 initial worker requests + 1 retry from mid-segment cursor = 8 total
+      expect(failedSegments, contains(2));
+      expect(recordedRanges.length, 8);
+      expect(await outFile.readAsBytes(), payload);
     });
   });
 

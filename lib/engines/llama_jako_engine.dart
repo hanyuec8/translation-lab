@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
@@ -1055,19 +1056,39 @@ class StreamingSha256 {
     return out.toString();
   }
 
-  static Future<String> hashFile(File file) async {
-    final hasher = StreamingSha256();
-    await for (final chunk in file.openRead()) {
-      hasher.add(chunk);
-    }
-    return hasher.digestHex();
+  static Future<String> hashFile(File file) {
+    final path = file.path;
+    return Isolate.run(() => _hashFilePathSync(path));
   }
+}
+
+String _hashFilePathSync(String path) {
+  final hasher = StreamingSha256();
+  final raf = File(path).openSync(mode: FileMode.read);
+  try {
+    final buf = Uint8List(1024 * 1024);
+    while (true) {
+      final n = raf.readIntoSync(buf);
+      if (n <= 0) break;
+      if (n == buf.length) {
+        hasher.add(buf);
+      } else {
+        hasher.add(Uint8List.sublistView(buf, 0, n));
+      }
+    }
+  } finally {
+    raf.closeSync();
+  }
+  return hasher.digestHex();
 }
 
 typedef HttpClientFactory = http.Client Function();
 
 class LlamaJaKoEngine {
   static final LlamaJaKoEngine instance = LlamaJaKoEngine._internal();
+
+  static const int defaultParallelConnections = 6;
+  static const int defaultParallelMinBytes = 8 * 1024 * 1024;
 
   final LlamaBridge _bridge;
   final Future<Directory> Function()? _baseDirProvider;
@@ -1334,11 +1355,13 @@ class LlamaJaKoEngine {
     }
   }
 
-  /// 2배 여유 공간 사전 확인 -> HTTP Range 이어받기(.part) -> SHA-256 검증 -> 원자적 이름 변경
+  /// 2배 여유 공간 사전 확인 -> 병렬/단일 HTTP Range 다운로드(.part) -> 백그라운드 Isolate SHA-256 검증 -> 원자적 이름 변경
   Future<File> downloadWithManifest({
     required LlamaModelManifest manifest,
     required String ggufUrl,
     void Function(LlamaDownloadProgress progress)? onProgress,
+    int parallelMinBytes = defaultParallelMinBytes,
+    int parallelConnections = defaultParallelConnections,
   }) async {
     final dir = await getModelDir(manifest.tierEnum);
     onProgress?.call(
@@ -1375,13 +1398,27 @@ class LlamaJaKoEngine {
     }
 
     if (needDownload) {
-      await _downloadPartWithRange(
-        url: ggufUrl,
-        partFile: partFile,
-        expectedSizeBytes: manifest.sizeBytes,
-        resumeOffset: existingBytes,
-        onProgress: onProgress,
-      );
+      var downloadedParallel = false;
+      if (existingBytes == 0 &&
+          manifest.sizeBytes >= parallelMinBytes &&
+          parallelConnections > 1) {
+        downloadedParallel = await _downloadPartParallel(
+          url: ggufUrl,
+          partFile: partFile,
+          expectedSizeBytes: manifest.sizeBytes,
+          parallelConnections: parallelConnections,
+          onProgress: onProgress,
+        );
+      }
+      if (!downloadedParallel) {
+        await _downloadPartWithRange(
+          url: ggufUrl,
+          partFile: partFile,
+          expectedSizeBytes: manifest.sizeBytes,
+          resumeOffset: existingBytes,
+          onProgress: onProgress,
+        );
+      }
     }
 
     onProgress?.call(
@@ -1445,6 +1482,186 @@ class LlamaJaKoEngine {
     return targetFile;
   }
 
+  Future<bool> _downloadPartParallel({
+    required String url,
+    required File partFile,
+    required int expectedSizeBytes,
+    required int parallelConnections,
+    void Function(LlamaDownloadProgress progress)? onProgress,
+  }) async {
+    String resolvedUrl = url;
+    var total = expectedSizeBytes;
+
+    // 1. 경량 GET (Range: bytes=0-0) 프로브로 206 Partial Content 지원 여부 및 최종 리다이렉트 URL 확인
+    final probeClient = _httpClientFactory();
+    try {
+      final probeReq = http.Request('GET', Uri.parse(url))
+        ..followRedirects = true
+        ..headers[HttpHeaders.rangeHeader] = 'bytes=0-0';
+      final probeResp = await probeClient.send(probeReq);
+      if (probeResp.statusCode != HttpStatus.partialContent) {
+        final sub = probeResp.stream.listen((_) {}, onError: (_) {});
+        await sub.cancel();
+        return false;
+      }
+      await probeResp.stream.drain<void>();
+      final finalUrl = probeResp.request?.url;
+      if (finalUrl != null && finalUrl.toString().isNotEmpty) {
+        resolvedUrl = finalUrl.toString();
+      }
+      if (total <= 0) {
+        final contentRange = probeResp.headers[HttpHeaders.contentRangeHeader];
+        if (contentRange != null) {
+          final slashIdx = contentRange.lastIndexOf('/');
+          if (slashIdx != -1) {
+            final parsedTotal =
+                int.tryParse(contentRange.substring(slashIdx + 1).trim());
+            if (parsedTotal != null && parsedTotal > 0) {
+              total = parsedTotal;
+            }
+          }
+        }
+      }
+    } catch (_) {
+      return false;
+    } finally {
+      probeClient.close();
+    }
+
+    if (total <= 0) {
+      return false;
+    }
+
+    // 2. [0, total - 1] 구간을 k개 연속 바이트 범위로 분할
+    final workerCount =
+        parallelConnections > total ? total : parallelConnections;
+    final baseChunkSize = total ~/ workerCount;
+    final remainder = total % workerCount;
+    final segments = <(int, int)>[];
+    var offset = 0;
+    for (var i = 0; i < workerCount; i++) {
+      final len = baseChunkSize + (i < remainder ? 1 : 0);
+      segments.add((offset, offset + len - 1));
+      offset += len;
+    }
+
+    // 3. partFile 사전 할당 및 병렬 워커 실행
+    final raf = await partFile.open(mode: FileMode.write);
+    var failed = false;
+    var aborted = false;
+    try {
+      await raf.truncate(total);
+
+      var totalReceived = 0;
+      var lastReportedPercent = -1;
+      var lastReportMs = 0;
+      final stopwatch = Stopwatch()..start();
+
+      void reportProgress({bool force = false}) {
+        if (onProgress == null) return;
+        final nowMs = stopwatch.elapsedMilliseconds;
+        final pct =
+            total > 0 ? ((totalReceived * 100) / total).floor().clamp(0, 100) : 0;
+        if (!force &&
+            pct == lastReportedPercent &&
+            (nowMs - lastReportMs) < 250) {
+          return;
+        }
+        lastReportedPercent = pct;
+        lastReportMs = nowMs;
+        final elapsedSec = nowMs / 1000.0;
+        final mbPerSec = elapsedSec > 0.001
+            ? (totalReceived / (1024 * 1024)) / elapsedSec
+            : 0.0;
+        final speedStr = mbPerSec.toStringAsFixed(1);
+        final recMb = (totalReceived / (1024 * 1024)).toStringAsFixed(1);
+        final totMb = (total / (1024 * 1024)).toStringAsFixed(1);
+        onProgress(
+          LlamaDownloadProgress(
+            receivedBytes: totalReceived,
+            totalBytes: total,
+            percent: pct,
+            stage: LlamaDownloadStage.downloading,
+            isResumed: false,
+            message:
+                '병렬 다운로드 중 ($workerCount연결 · $speedStr MB/s · $recMb / $totMb MB)',
+          ),
+        );
+      }
+
+      const maxRetries = 3;
+      Future<void> downloadSegment(int segStart, int segEnd) async {
+        var cursor = segStart;
+        var attempt = 0;
+        while (cursor <= segEnd && !aborted) {
+          final client = _httpClientFactory();
+          try {
+            final req = http.Request('GET', Uri.parse(resolvedUrl))
+              ..followRedirects = true
+              ..headers[HttpHeaders.rangeHeader] = 'bytes=$cursor-$segEnd';
+            final resp = await client.send(req);
+            if (resp.statusCode != HttpStatus.partialContent) {
+              final sub = resp.stream.listen((_) {}, onError: (_) {});
+              await sub.cancel();
+              throw HttpException(
+                '병렬 Range 응답 오류 (${resp.statusCode}) [bytes=$cursor-$segEnd]',
+              );
+            }
+
+            await for (final chunk in resp.stream) {
+              if (aborted) return;
+              if (chunk.isEmpty) continue;
+              final remainingInSeg = segEnd - cursor + 1;
+              if (chunk.length > remainingInSeg) {
+                throw HttpException(
+                  '병렬 Range 초과 수신 (${chunk.length} > $remainingInSeg) [bytes=$cursor-$segEnd]',
+                );
+              }
+              raf.setPositionSync(cursor);
+              raf.writeFromSync(chunk);
+              cursor += chunk.length;
+              totalReceived += chunk.length;
+              reportProgress();
+            }
+
+            if (cursor <= segEnd && !aborted) {
+              throw HttpException(
+                '병렬 Range 조기 종료 ($cursor <= $segEnd)',
+              );
+            }
+          } catch (_) {
+            if (aborted) return;
+            attempt++;
+            if (attempt > maxRetries) {
+              aborted = true;
+              rethrow;
+            }
+            await Future<void>.delayed(Duration(milliseconds: 200 * attempt));
+          } finally {
+            client.close();
+          }
+        }
+      }
+
+      await Future.wait([
+        for (final seg in segments) downloadSegment(seg.$1, seg.$2),
+      ]);
+      reportProgress(force: true);
+    } catch (_) {
+      failed = true;
+      rethrow;
+    } finally {
+      try {
+        await raf.flush();
+      } catch (_) {}
+      await raf.close();
+      if (failed && await partFile.exists()) {
+        await partFile.delete();
+      }
+    }
+    return true;
+  }
+
   Future<void> _downloadPartWithRange({
     required String url,
     required File partFile,
@@ -1485,6 +1702,7 @@ class LlamaJaKoEngine {
 
       final isPartial = streamed.statusCode == HttpStatus.partialContent && resumeOffset > 0;
       var received = isPartial ? resumeOffset : 0;
+      var sessionReceived = 0;
       final remainingLength = streamed.contentLength;
       final total = isPartial
           ? (remainingLength != null ? resumeOffset + remainingLength : expectedSizeBytes)
@@ -1492,13 +1710,23 @@ class LlamaJaKoEngine {
 
       sink = partFile.openWrite(mode: isPartial ? FileMode.append : FileMode.write);
       var lastReportedPercent = -1;
+      var lastReportMs = 0;
+      final stopwatch = Stopwatch()..start();
 
       await for (final chunk in streamed.stream) {
         sink.add(chunk);
         received += chunk.length;
+        sessionReceived += chunk.length;
         final pct = total > 0 ? ((received * 100) / total).floor().clamp(0, 100) : 0;
-        if (pct != lastReportedPercent) {
+        final nowMs = stopwatch.elapsedMilliseconds;
+        if (pct != lastReportedPercent || (nowMs - lastReportMs) >= 250) {
           lastReportedPercent = pct;
+          lastReportMs = nowMs;
+          final elapsedSec = nowMs / 1000.0;
+          final mbPerSec = elapsedSec > 0.001
+              ? (sessionReceived / (1024 * 1024)) / elapsedSec
+              : 0.0;
+          final speedStr = mbPerSec.toStringAsFixed(1);
           final recMb = (received / (1024 * 1024)).toStringAsFixed(1);
           final totMb = (total / (1024 * 1024)).toStringAsFixed(1);
           onProgress?.call(
@@ -1511,8 +1739,8 @@ class LlamaJaKoEngine {
                   : LlamaDownloadStage.downloading,
               isResumed: isPartial,
               message: isPartial
-                  ? 'HTTP Range 이어받기 중 ($recMb / $totMb MB)'
-                  : '다운로드 중 ($recMb / $totMb MB)',
+                  ? 'HTTP Range 이어받기 중 ($speedStr MB/s · $recMb / $totMb MB)'
+                  : '다운로드 중 ($speedStr MB/s · $recMb / $totMb MB)',
             ),
           );
         }
