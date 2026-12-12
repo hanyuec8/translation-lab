@@ -159,6 +159,9 @@ class LlamaModelManifest {
   final int maxBatchLines;
   final int maxChunkInputTokens;
   final String? downloadUrl;
+  final String? draftGgufFilename;
+  final String? draftDownloadUrl;
+  final int? draftMaxTokens;
 
   const LlamaModelManifest({
     required this.modelId,
@@ -174,6 +177,9 @@ class LlamaModelManifest {
     required this.maxBatchLines,
     required this.maxChunkInputTokens,
     this.downloadUrl,
+    this.draftGgufFilename,
+    this.draftDownloadUrl,
+    this.draftMaxTokens,
   });
 
   static final RegExp _sha256Pattern = RegExp(r'^[0-9a-f]{64}$');
@@ -245,6 +251,18 @@ class LlamaModelManifest {
     final downloadUrl = downloadUrlRaw is String && downloadUrlRaw.trim().isNotEmpty
         ? downloadUrlRaw.trim()
         : null;
+    final draftFilenameRaw = json['draft_gguf_filename'];
+    final draftGgufFilename = draftFilenameRaw is String && draftFilenameRaw.trim().isNotEmpty
+        ? draftFilenameRaw.trim()
+        : null;
+    final draftUrlRaw = json['draft_download_url'];
+    final draftDownloadUrl = draftUrlRaw is String && draftUrlRaw.trim().isNotEmpty
+        ? draftUrlRaw.trim()
+        : null;
+    final draftMaxTokensRaw = json['draft_max_tokens'];
+    final draftMaxTokens = draftMaxTokensRaw is num && draftMaxTokensRaw.toInt() > 0
+        ? draftMaxTokensRaw.toInt()
+        : null;
 
     return LlamaModelManifest(
       modelId: modelId,
@@ -260,6 +278,9 @@ class LlamaModelManifest {
       maxBatchLines: maxBatchLines,
       maxChunkInputTokens: maxChunkInputTokens,
       downloadUrl: downloadUrl,
+      draftGgufFilename: draftGgufFilename,
+      draftDownloadUrl: draftDownloadUrl,
+      draftMaxTokens: draftMaxTokens,
     );
   }
 
@@ -277,6 +298,9 @@ class LlamaModelManifest {
         'max_batch_lines': maxBatchLines,
         'max_chunk_input_tokens': maxChunkInputTokens,
         if (downloadUrl != null) 'download_url': downloadUrl,
+        if (draftGgufFilename != null) 'draft_gguf_filename': draftGgufFilename,
+        if (draftDownloadUrl != null) 'draft_download_url': draftDownloadUrl,
+        if (draftMaxTokens != null) 'draft_max_tokens': draftMaxTokens,
       };
 
   LlamaTier get tierEnum => LlamaTier.fromId(tier);

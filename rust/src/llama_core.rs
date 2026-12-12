@@ -44,7 +44,11 @@ struct PartialModelManifest {
     quant_type: Option<String>,
     max_batch_lines: Option<u32>,
     max_chunk_input_tokens: Option<u32>,
+    draft_gguf_filename: Option<String>,
+    draft_max_tokens: Option<u32>,
 }
+
+const DEFAULT_SPEC_DRAFT_TOKENS: usize = 4;
 
 // ============================================================================
 // 1) 백엔드 추상화 트레이트 & libloading C-ABI 래퍼
@@ -61,6 +65,21 @@ pub(crate) trait LlamaModelInstance: Send {
     fn kv_clear(&mut self, pos_min: i32) -> Result<(), String>;
     fn decode(&mut self, tokens: &[i32], pos_start: i32, logits_last_only: bool) -> Result<bool, String>;
     fn sample_greedy(&mut self, recent_tokens: &[i32], repeat_penalty: f32) -> Result<i32, String>;
+    fn supports_sample_greedy_ith(&self) -> bool {
+        false
+    }
+    fn sample_greedy_ith(
+        &mut self,
+        batch_idx: i32,
+        recent_tokens: &[i32],
+        repeat_penalty: f32,
+    ) -> Result<i32, String> {
+        if batch_idx == -1 {
+            self.sample_greedy(recent_tokens, repeat_penalty)
+        } else {
+            Err("sample_greedy_ith not supported by backend".to_string())
+        }
+    }
 }
 
 pub(crate) trait LlamaBackendLoader: Send + Sync {
@@ -87,6 +106,7 @@ struct NativeShimLibrary {
     kv_clear_fn: ShimKvClearFn,
     decode_fn: ShimDecodeFn,
     sample_greedy_fn: ShimSampleGreedyFn,
+    sample_greedy_ith_fn: Option<ShimSampleGreedyIthFn>,
 }
 
 // Safety: `libloading::Library` holds an OS module handle (`HMODULE`/`dlopen` handle)
@@ -118,6 +138,7 @@ type ShimIsEogFn = unsafe extern "C" fn(*mut c_void, i32) -> i32;
 type ShimKvClearFn = unsafe extern "C" fn(*mut c_void, i32) -> i32;
 type ShimDecodeFn = unsafe extern "C" fn(*mut c_void, *const i32, i32, i32, i32) -> i32;
 type ShimSampleGreedyFn = unsafe extern "C" fn(*mut c_void, *const i32, i32, f32) -> i32;
+type ShimSampleGreedyIthFn = unsafe extern "C" fn(*mut c_void, i32, *const i32, i32, f32) -> i32;
 
 static NATIVE_SHIM: OnceLock<Result<NativeShimLibrary, String>> = OnceLock::new();
 
@@ -217,6 +238,7 @@ fn ensure_native_shim_loaded(model_dir: Option<&Path>) -> Result<&'static Native
             kv_clear_fn,
             decode_fn,
             sample_greedy_fn,
+            sample_greedy_ith_fn,
         ) = unsafe {
             let api_ver: libloading::Symbol<ShimApiVersionFn> = shim_lib
                 .get(b"violet_llama_api_version\0")
@@ -275,6 +297,10 @@ fn ensure_native_shim_loaded(model_dir: Option<&Path>) -> Result<&'static Native
             let sample_greedy_fn: ShimSampleGreedyFn = *shim_lib
                 .get::<ShimSampleGreedyFn>(b"violet_llama_sample_greedy\0")
                 .map_err(|e| format!("sample_greedy 심볼 오류: {e}"))?;
+            let sample_greedy_ith_fn: Option<ShimSampleGreedyIthFn> = shim_lib
+                .get::<ShimSampleGreedyIthFn>(b"violet_llama_sample_greedy_ith\0")
+                .ok()
+                .map(|s| *s);
 
             (
                 load_model_fn,
@@ -287,6 +313,7 @@ fn ensure_native_shim_loaded(model_dir: Option<&Path>) -> Result<&'static Native
                 kv_clear_fn,
                 decode_fn,
                 sample_greedy_fn,
+                sample_greedy_ith_fn,
             )
         };
 
@@ -303,6 +330,7 @@ fn ensure_native_shim_loaded(model_dir: Option<&Path>) -> Result<&'static Native
             kv_clear_fn,
             decode_fn,
             sample_greedy_fn,
+            sample_greedy_ith_fn,
         })
     });
 
@@ -477,6 +505,40 @@ impl LlamaModelInstance for NativeShimModel {
             Ok(tok)
         }
     }
+
+    fn supports_sample_greedy_ith(&self) -> bool {
+        self.shim.sample_greedy_ith_fn.is_some()
+    }
+
+    fn sample_greedy_ith(
+        &mut self,
+        batch_idx: i32,
+        recent_tokens: &[i32],
+        repeat_penalty: f32,
+    ) -> Result<i32, String> {
+        let sym = self
+            .shim
+            .sample_greedy_ith_fn
+            .ok_or_else(|| "violet_llama_sample_greedy_ith 심볼 미지원".to_string())?;
+        let tok = unsafe {
+            sym(
+                self.handle,
+                batch_idx,
+                if recent_tokens.is_empty() {
+                    std::ptr::null()
+                } else {
+                    recent_tokens.as_ptr()
+                },
+                recent_tokens.len() as i32,
+                repeat_penalty,
+            )
+        };
+        if tok < 0 {
+            Err(format!("sample_greedy_ith({batch_idx}) 실패 (code={tok})"))
+        } else {
+            Ok(tok)
+        }
+    }
 }
 
 pub(crate) struct NativeShimLoader {}
@@ -559,6 +621,9 @@ pub(crate) struct LlamaSessionState {
     pub(crate) backend: Box<dyn LlamaModelInstance>,
     pub(crate) cached_prefix_key: String,
     pub(crate) cached_prefix_tokens: Vec<i32>,
+    pub(crate) draft_backend: Option<Box<dyn LlamaModelInstance>>,
+    pub(crate) draft_cached_prefix_key: String,
+    pub(crate) draft_max_tokens: usize,
 }
 
 struct PriorityQueueInner {
@@ -1206,6 +1271,321 @@ pub fn find_indices_needing_recovery(
     sorted
 }
 
+fn check_stop_marker_truncation(
+    output_bytes: &[u8],
+    piece_bytes: &[u8],
+    stop_markers: &[String],
+) -> Option<String> {
+    if !(piece_bytes.contains(&b'<') || piece_bytes.contains(&b'>') || piece_bytes.contains(&b'|')) {
+        return None;
+    }
+    let tail_start = output_bytes.len().saturating_sub(64);
+    let cur_tail = String::from_utf8_lossy(&output_bytes[tail_start..]);
+    let mut hit_rel = false;
+    for marker in stop_markers {
+        if cur_tail.contains(marker.as_str()) {
+            hit_rel = true;
+            break;
+        }
+    }
+    if !hit_rel {
+        return None;
+    }
+    let full = String::from_utf8_lossy(output_bytes);
+    let mut hit_stop_pos: Option<usize> = None;
+    for marker in stop_markers {
+        if let Some(stop_pos) = full.find(marker.as_str()) {
+            hit_stop_pos = Some(hit_stop_pos.map_or(stop_pos, |prev| prev.min(stop_pos)));
+        }
+    }
+    hit_stop_pos.map(|stop_pos| full[..stop_pos].to_string())
+}
+
+fn generate_speculative_with_kv_prefix_cache(
+    session: &mut LlamaSessionState,
+    spec: &PromptSpec,
+    suffix_body: &str,
+    max_new_tokens: usize,
+    repeat_penalty: f32,
+    timeout_ms: u64,
+    abort_flag: &AtomicI32,
+) -> Result<(String, bool), String> {
+    let draft_max_tokens = session.draft_max_tokens.clamp(1, 8);
+    let target = &mut session.backend;
+    let draft = session
+        .draft_backend
+        .as_mut()
+        .ok_or_else(|| "draft_backend missing".to_string())?;
+
+    target.set_abort_flag(Some(abort_flag));
+    draft.set_abort_flag(Some(abort_flag));
+
+    // 1) KV 프리픽스 캐싱 (타깃 + 드래프트 동시 동기화)
+    let prefix_len = if session.cached_prefix_key == spec.prefix_key
+        && !session.cached_prefix_tokens.is_empty()
+    {
+        let len = session.cached_prefix_tokens.len();
+        target.kv_clear(len as i32)?;
+        if session.draft_cached_prefix_key == spec.prefix_key {
+            draft.kv_clear(len as i32)?;
+        } else {
+            draft.kv_clear(0)?;
+            let ok = draft.decode(&session.cached_prefix_tokens, 0, false)?;
+            if !ok {
+                target.set_abort_flag(None);
+                draft.set_abort_flag(None);
+                return Err("PREEMPTED_BY_FOREGROUND".to_string());
+            }
+            session.draft_cached_prefix_key = spec.prefix_key.clone();
+        }
+        len
+    } else {
+        target.kv_clear(0)?;
+        draft.kv_clear(0)?;
+        let prefix_tokens = target.tokenize(&spec.prefix, false, true)?;
+        if prefix_tokens.len() >= session.n_ctx as usize {
+            target.set_abort_flag(None);
+            draft.set_abort_flag(None);
+            return Err("KV prefix exceeds n_ctx".to_string());
+        }
+        let ok_t = target.decode(&prefix_tokens, 0, false)?;
+        if !ok_t {
+            target.set_abort_flag(None);
+            draft.set_abort_flag(None);
+            return Err("PREEMPTED_BY_FOREGROUND".to_string());
+        }
+        let ok_d = draft.decode(&prefix_tokens, 0, false)?;
+        if !ok_d {
+            target.set_abort_flag(None);
+            draft.set_abort_flag(None);
+            return Err("PREEMPTED_BY_FOREGROUND".to_string());
+        }
+        session.cached_prefix_key = spec.prefix_key.clone();
+        session.draft_cached_prefix_key = spec.prefix_key.clone();
+        session.cached_prefix_tokens = prefix_tokens;
+        session.cached_prefix_tokens.len()
+    };
+
+    // 2) 동적 서픽스 토크나이징 및 타깃+드래프트 프리필
+    let full_suffix = format!("{suffix_body}{}", spec.suffix_tail);
+    let suffix_tokens = target.tokenize(&full_suffix, false, true)?;
+    if prefix_len + suffix_tokens.len() >= session.n_ctx as usize {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Err(format!(
+            "Prompt tokens ({}) exceed n_ctx ({})",
+            prefix_len + suffix_tokens.len(),
+            session.n_ctx
+        ));
+    }
+
+    if !target.decode(&suffix_tokens, prefix_len as i32, true)? {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Err("PREEMPTED_BY_FOREGROUND".to_string());
+    }
+    if !draft.decode(&suffix_tokens, prefix_len as i32, true)? {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Err("PREEMPTED_BY_FOREGROUND".to_string());
+    }
+
+    let mut pos = (prefix_len + suffix_tokens.len()) as i32;
+    let remaining_ctx = (session.n_ctx as i32 - pos).max(0) as usize;
+    let budget = max_new_tokens.min(remaining_ctx);
+
+    let eos = target.eos_token();
+    let mut stop_token_ids: HashSet<i32> = HashSet::new();
+    for marker in &spec.stop_markers {
+        if let Ok(toks) = target.tokenize(marker, false, true) {
+            if toks.len() == 1 {
+                stop_token_ids.insert(toks[0]);
+            }
+        }
+    }
+
+    let mut generated_tokens: Vec<i32> = Vec::with_capacity(budget);
+    let mut output_bytes: Vec<u8> = Vec::with_capacity(budget * 4);
+    let start = Instant::now();
+    let mut preempted = false;
+
+    if budget == 0 {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Ok((String::new(), false));
+    }
+
+    // 첫 토큰은 타깃 프리필 로짓에서 즉시 샘플링 (품질 100% 동일)
+    let first_tok = target.sample_greedy(&generated_tokens, repeat_penalty)?;
+    if first_tok == eos || target.is_eog(first_tok) || stop_token_ids.contains(&first_tok) {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Ok((String::new(), false));
+    }
+    let first_bytes = target.token_to_piece_bytes(first_tok)?;
+    output_bytes.extend_from_slice(&first_bytes);
+    generated_tokens.push(first_tok);
+    if let Some(truncated) = check_stop_marker_truncation(&output_bytes, &first_bytes, &spec.stop_markers) {
+        target.set_abort_flag(None);
+        draft.set_abort_flag(None);
+        return Ok((truncated, false));
+    }
+
+    let mut pending_tok = first_tok;
+
+    // 3) 무손실 Greedy Speculative Decoding 루프
+    while generated_tokens.len() < budget {
+        if abort_flag.load(Ordering::Acquire) != 0 {
+            preempted = true;
+            break;
+        }
+        if timeout_ms > 0 && start.elapsed().as_millis() as u64 >= timeout_ms {
+            target.set_abort_flag(None);
+            draft.set_abort_flag(None);
+            return Err("TIMEOUT".to_string());
+        }
+
+        let ctx_room = (session.n_ctx as i32 - pos - 1).max(0) as usize;
+        let rem_budget = budget - generated_tokens.len();
+        let k = draft_max_tokens.min(rem_budget).min(ctx_room);
+        if k == 0 {
+            break;
+        }
+
+        // 3a) 드래프트 모델이 최대 k개 토큰 제안 (CPU 초고속 추론)
+        if !draft.decode(&[pending_tok], pos, true)? {
+            preempted = true;
+            break;
+        }
+        let mut draft_tokens: Vec<i32> = Vec::with_capacity(k);
+        let mut sim_recent = generated_tokens.clone();
+        for step in 0..k {
+            let d_tok = draft.sample_greedy(&sim_recent, repeat_penalty)?;
+            draft_tokens.push(d_tok);
+            sim_recent.push(d_tok);
+            if d_tok == eos || target.is_eog(d_tok) || stop_token_ids.contains(&d_tok) {
+                break;
+            }
+            if step + 1 < k {
+                if !draft.decode(&[d_tok], pos + 1 + step as i32, true)? {
+                    preempted = true;
+                    break;
+                }
+            }
+        }
+        if preempted {
+            break;
+        }
+
+        // 3b) 타깃 모델이 [pending_tok, d_0, ..., d_{m-1}] 전체를 단 1회 배치 호출로 검증
+        let m = draft_tokens.len();
+        let mut verify_batch: Vec<i32> = Vec::with_capacity(1 + m);
+        verify_batch.push(pending_tok);
+        verify_batch.extend_from_slice(&draft_tokens);
+        if !target.decode(&verify_batch, pos, false)? {
+            preempted = true;
+            break;
+        }
+
+        // 3c) 배치 인덱스 0..m 순차 검증 (타깃 greedy와 수학적으로 100% 동일)
+        let mut all_matched = true;
+        let mut accepted_count = 0usize;
+        let mut next_pending: Option<i32> = None;
+        let mut hit_stop = false;
+
+        for j in 0..m {
+            let t_tok = target.sample_greedy_ith(j as i32, &generated_tokens, repeat_penalty)?;
+            if t_tok == draft_tokens[j] {
+                if t_tok == eos || target.is_eog(t_tok) || stop_token_ids.contains(&t_tok) {
+                    hit_stop = true;
+                    all_matched = false;
+                    break;
+                }
+                let piece_bytes = target.token_to_piece_bytes(t_tok)?;
+                output_bytes.extend_from_slice(&piece_bytes);
+                generated_tokens.push(t_tok);
+                accepted_count += 1;
+                if let Some(truncated) =
+                    check_stop_marker_truncation(&output_bytes, &piece_bytes, &spec.stop_markers)
+                {
+                    target.set_abort_flag(None);
+                    draft.set_abort_flag(None);
+                    return Ok((truncated, preempted));
+                }
+            } else {
+                all_matched = false;
+                if t_tok == eos || target.is_eog(t_tok) || stop_token_ids.contains(&t_tok) {
+                    hit_stop = true;
+                    break;
+                }
+                let piece_bytes = target.token_to_piece_bytes(t_tok)?;
+                output_bytes.extend_from_slice(&piece_bytes);
+                generated_tokens.push(t_tok);
+                if let Some(truncated) =
+                    check_stop_marker_truncation(&output_bytes, &piece_bytes, &spec.stop_markers)
+                {
+                    target.set_abort_flag(None);
+                    draft.set_abort_flag(None);
+                    return Ok((truncated, preempted));
+                }
+                next_pending = Some(t_tok);
+                break;
+            }
+        }
+
+        if hit_stop {
+            break;
+        }
+
+        if all_matched {
+            if generated_tokens.len() >= budget {
+                break;
+            }
+            // 전부 채택 -> 보너스 (m+1)번째 토큰도 타깃 로짓에서 무료 획득
+            let bonus_tok = target.sample_greedy_ith(m as i32, &generated_tokens, repeat_penalty)?;
+            if bonus_tok == eos || target.is_eog(bonus_tok) || stop_token_ids.contains(&bonus_tok) {
+                break;
+            }
+            let piece_bytes = target.token_to_piece_bytes(bonus_tok)?;
+            output_bytes.extend_from_slice(&piece_bytes);
+            generated_tokens.push(bonus_tok);
+            if let Some(truncated) =
+                check_stop_marker_truncation(&output_bytes, &piece_bytes, &spec.stop_markers)
+            {
+                target.set_abort_flag(None);
+                draft.set_abort_flag(None);
+                return Ok((truncated, preempted));
+            }
+            // 드래프트 KV에 마지막 d_{m-1} 반영하여 타깃 KV [0..pos+1+m)과 정확히 일치
+            if !draft.decode(&[draft_tokens[m - 1]], pos + m as i32, false)? {
+                preempted = true;
+                break;
+            }
+            pos += (1 + m) as i32;
+            pending_tok = bonus_tok;
+        } else if let Some(corrected) = next_pending {
+            // 불일치 시 타깃·드래프트 양쪽 KV를 [0..pos+1+accepted_count)로 정확히 롤백
+            let new_pos = pos + 1 + accepted_count as i32;
+            target.kv_clear(new_pos)?;
+            draft.kv_clear(new_pos)?;
+            pos = new_pos;
+            pending_tok = corrected;
+        } else {
+            break;
+        }
+    }
+
+    target.set_abort_flag(None);
+    draft.set_abort_flag(None);
+    let mut output_text = String::from_utf8_lossy(&output_bytes).into_owned();
+    for marker in &spec.stop_markers {
+        if let Some(stop_pos) = output_text.find(marker.as_str()) {
+            output_text.truncate(stop_pos);
+        }
+    }
+    Ok((output_text, preempted))
+}
+
 fn generate_with_kv_prefix_cache(
     session: &mut LlamaSessionState,
     spec: &PromptSpec,
@@ -1215,6 +1595,17 @@ fn generate_with_kv_prefix_cache(
     timeout_ms: u64,
     abort_flag: &AtomicI32,
 ) -> Result<(String, bool), String> {
+    if session.draft_backend.is_some() && session.backend.supports_sample_greedy_ith() {
+        return generate_speculative_with_kv_prefix_cache(
+            session,
+            spec,
+            suffix_body,
+            max_new_tokens,
+            repeat_penalty,
+            timeout_ms,
+            abort_flag,
+        );
+    }
     session.backend.set_abort_flag(Some(abort_flag));
 
     // 1) KV 프리픽스 캐싱: 동일 프리픽스면 기존 KV [0..prefix_len) 유지, 이후만 초기화
@@ -1391,6 +1782,14 @@ fn resolve_gguf_and_manifest(
         for entry in entries.flatten() {
             let p = entry.path();
             if p.extension().and_then(|s| s.to_str()) == Some("gguf") {
+                let fname = p
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                if fname == "draft.gguf" || fname.contains("-draft-") || fname.contains("_draft_") {
+                    continue;
+                }
                 return Ok((p, manifest));
             }
         }
@@ -1400,6 +1799,43 @@ fn resolve_gguf_and_manifest(
         "모델 디렉터리에서 GGUF 파일을 찾지 못했습니다: {}",
         model_dir.display()
     ))
+}
+
+fn resolve_draft_gguf_path(
+    model_dir: &Path,
+    target_model_path: &Path,
+    manifest: &PartialModelManifest,
+) -> Option<PathBuf> {
+    if let Some(ref name) = manifest.draft_gguf_filename {
+        let trimmed = name.trim();
+        if !trimmed.is_empty() {
+            let p = model_dir.join(trimmed);
+            if p.exists() && p != target_model_path {
+                return Some(p);
+            }
+        }
+    }
+    let default_draft = model_dir.join("draft.gguf");
+    if default_draft.exists() && default_draft != target_model_path {
+        return Some(default_draft);
+    }
+    if let Ok(entries) = std::fs::read_dir(model_dir) {
+        for entry in entries.flatten() {
+            let p = entry.path();
+            if p == target_model_path || p.extension().and_then(|s| s.to_str()) != Some("gguf") {
+                continue;
+            }
+            let fname = p
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            if fname.contains("-draft-") || fname.contains("_draft_") {
+                return Some(p);
+            }
+        }
+    }
+    None
 }
 
 // ============================================================================
@@ -1559,6 +1995,19 @@ fn execute_batch_locked(
             }
         };
 
+        let draft_max_tokens = manifest
+            .draft_max_tokens
+            .map(|v| v as usize)
+            .unwrap_or(DEFAULT_SPEC_DRAFT_TOKENS)
+            .clamp(1, 8);
+        let draft_backend = if inst.supports_sample_greedy_ith() {
+            resolve_draft_gguf_path(model_dir, &model_path, &manifest).and_then(|draft_path| {
+                loader.load_model(&draft_path, "cpu", 0, n_ctx, 4).ok()
+            })
+        } else {
+            None
+        };
+
         *session_guard = Some(LlamaSessionState {
             model_path: model_path.clone(),
             profile_id: effective_profile.clone(),
@@ -1567,6 +2016,9 @@ fn execute_batch_locked(
             backend: inst,
             cached_prefix_key: String::new(),
             cached_prefix_tokens: Vec::new(),
+            draft_backend,
+            draft_cached_prefix_key: String::new(),
+            draft_max_tokens,
         });
     }
 
@@ -2202,5 +2654,173 @@ mod tests {
         assert_eq!(stats.lock().unwrap().prefix_decodes.load(Ordering::Relaxed), 1);
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    struct SpecMockModel {
+        vocab: Vec<String>,
+        /// Maps KV token sequence length (after prompt) -> predicted next token
+        predictions: Vec<i32>,
+        prompt_len: usize,
+        kv_len: usize,
+        last_batch_positions: Vec<usize>,
+        decode_calls: Arc<AtomicUsize>,
+    }
+
+    impl SpecMockModel {
+        fn new(predictions: Vec<i32>, decode_calls: Arc<AtomicUsize>) -> Self {
+            Self {
+                vocab: vec![
+                    "<eos>".to_string(),
+                    "안".to_string(),
+                    "녕".to_string(),
+                    "하".to_string(),
+                    "세".to_string(),
+                    "요".to_string(),
+                    "!".to_string(),
+                    "틀".to_string(),
+                ],
+                predictions,
+                prompt_len: 0,
+                kv_len: 0,
+                last_batch_positions: Vec::new(),
+                decode_calls,
+            }
+        }
+    }
+
+    impl LlamaModelInstance for SpecMockModel {
+        fn active_backend(&self) -> &str {
+            "mock"
+        }
+        fn offloaded_layers(&self) -> i32 {
+            0
+        }
+        fn set_abort_flag(&mut self, _abort_flag: Option<&AtomicI32>) {}
+        fn tokenize(&self, text: &str, _add_special: bool, _parse_special: bool) -> Result<Vec<i32>, String> {
+            let n = text.chars().count().clamp(1, 8);
+            Ok((0..n).map(|i| 100 + i as i32).collect())
+        }
+        fn token_to_piece_bytes(&self, token: i32) -> Result<Vec<u8>, String> {
+            Ok(self
+                .vocab
+                .get(token as usize)
+                .map(|s| s.as_bytes().to_vec())
+                .unwrap_or_default())
+        }
+        fn eos_token(&self) -> i32 {
+            0
+        }
+        fn is_eog(&self, token: i32) -> bool {
+            token == 0
+        }
+        fn kv_clear(&mut self, pos_min: i32) -> Result<(), String> {
+            self.kv_len = (pos_min.max(0) as usize).min(self.kv_len);
+            Ok(())
+        }
+        fn decode(&mut self, tokens: &[i32], pos_start: i32, logits_last_only: bool) -> Result<bool, String> {
+            self.decode_calls.fetch_add(1, Ordering::Relaxed);
+            if pos_start > 0 && logits_last_only && tokens.len() > 1 {
+                self.prompt_len = pos_start as usize + tokens.len();
+            }
+            self.kv_len = pos_start as usize + tokens.len();
+            self.last_batch_positions = (0..tokens.len())
+                .map(|i| pos_start as usize + i + 1)
+                .collect();
+            Ok(true)
+        }
+        fn sample_greedy(&mut self, _recent_tokens: &[i32], _repeat_penalty: f32) -> Result<i32, String> {
+            let gen_idx = self.kv_len.saturating_sub(self.prompt_len);
+            Ok(self.predictions.get(gen_idx).copied().unwrap_or(0))
+        }
+        fn supports_sample_greedy_ith(&self) -> bool {
+            true
+        }
+        fn sample_greedy_ith(
+            &mut self,
+            batch_idx: i32,
+            _recent_tokens: &[i32],
+            _repeat_penalty: f32,
+        ) -> Result<i32, String> {
+            let pos_after = if batch_idx < 0 {
+                self.kv_len
+            } else {
+                self.last_batch_positions[batch_idx as usize]
+            };
+            let gen_idx = pos_after.saturating_sub(self.prompt_len);
+            Ok(self.predictions.get(gen_idx).copied().unwrap_or(0))
+        }
+    }
+
+    #[test]
+    fn test_speculative_decoding_matches_target_bit_for_bit_on_full_and_partial_accept() {
+        let spec = build_prompt_spec("hymt_official_single", false);
+        let abort = AtomicI32::new(0);
+        // Target sequence: "안녕하세요!" -> [1, 2, 3, 4, 5, 6, 0]
+        let target_seq = vec![1, 2, 3, 4, 5, 6, 0];
+
+        // Case 1: Perfect draft (100% match) -> should decode far fewer target calls than 7
+        let target_calls_full = Arc::new(AtomicUsize::new(0));
+        let draft_calls_full = Arc::new(AtomicUsize::new(0));
+        let mut session_full = LlamaSessionState {
+            model_path: PathBuf::from("target.gguf"),
+            profile_id: "hymt_official_single".to_string(),
+            requested_backend_pref: "cpu".to_string(),
+            n_ctx: 512,
+            backend: Box::new(SpecMockModel::new(target_seq.clone(), Arc::clone(&target_calls_full))),
+            cached_prefix_key: String::new(),
+            cached_prefix_tokens: Vec::new(),
+            draft_backend: Some(Box::new(SpecMockModel::new(
+                target_seq.clone(),
+                Arc::clone(&draft_calls_full),
+            ))),
+            draft_cached_prefix_key: String::new(),
+            draft_max_tokens: 4,
+        };
+        let (out_full, preempted) = generate_with_kv_prefix_cache(
+            &mut session_full,
+            &spec,
+            "こんにちは",
+            32,
+            1.0,
+            5000,
+            &abort,
+        )
+        .unwrap();
+        assert!(!preempted);
+        assert_eq!(out_full, "안녕하세요!");
+        // Prefix (1) + suffix (1) + 2 verify passes = 4 total target decodes (vs 8 without spec!)
+        assert!(target_calls_full.load(Ordering::Relaxed) <= 4);
+
+        // Case 2: Partially wrong draft (diverges at gen_idx=2 and gen_idx=4) -> output STILL 100% identical
+        let target_calls_part = Arc::new(AtomicUsize::new(0));
+        let draft_calls_part = Arc::new(AtomicUsize::new(0));
+        let noisy_draft_seq = vec![1, 2, 7, 4, 7, 6, 0];
+        let mut session_part = LlamaSessionState {
+            model_path: PathBuf::from("target.gguf"),
+            profile_id: "hymt_official_single".to_string(),
+            requested_backend_pref: "cpu".to_string(),
+            n_ctx: 512,
+            backend: Box::new(SpecMockModel::new(target_seq.clone(), Arc::clone(&target_calls_part))),
+            cached_prefix_key: String::new(),
+            cached_prefix_tokens: Vec::new(),
+            draft_backend: Some(Box::new(SpecMockModel::new(
+                noisy_draft_seq,
+                Arc::clone(&draft_calls_part),
+            ))),
+            draft_cached_prefix_key: String::new(),
+            draft_max_tokens: 4,
+        };
+        let (out_part, preempted_part) = generate_with_kv_prefix_cache(
+            &mut session_part,
+            &spec,
+            "こんにちは",
+            32,
+            1.0,
+            5000,
+            &abort,
+        )
+        .unwrap();
+        assert!(!preempted_part);
+        assert_eq!(out_part, "안녕하세요!");
     }
 }
