@@ -60,6 +60,17 @@ class StageTiming {
   final int recoveredCount;
   final int waveCount;
   final String resourceSummary;
+  final double? cpuUtilPct;
+  final double? cpuCoresUsed;
+  final int cpuTotalCores;
+  final int? gpuBusyPct;
+  final int? gpuClockMhz;
+  final String? activeBackend;
+  final int offloadedLayers;
+  final double? charsPerSec;
+  final int? ramAnonMb;
+  final int? ramRssMb;
+  final bool usedStreaming;
 
   const StageTiming({
     required this.preprocessMs,
@@ -70,6 +81,17 @@ class StageTiming {
     this.recoveredCount = 0,
     this.waveCount = 0,
     this.resourceSummary = '',
+    this.cpuUtilPct,
+    this.cpuCoresUsed,
+    this.cpuTotalCores = 0,
+    this.gpuBusyPct,
+    this.gpuClockMhz,
+    this.activeBackend,
+    this.offloadedLayers = 0,
+    this.charsPerSec,
+    this.ramAnonMb,
+    this.ramRssMb,
+    this.usedStreaming = false,
   });
 
   double get totalMs => preprocessMs + detectMs + ocrMs + translateMs;
@@ -993,11 +1015,15 @@ class PipelineService {
     final memStatus = _ProcStatSample.readMemStatusMb();
     final gpuStatus = _ProcStatSample.readGpuStatus();
     final resParts = <String>[];
+    double? cpuUtilPct;
+    double? cpuCoresUsed;
     if (txProcStart != null && txProcEnd != null && cpuSampleWallMs > 5.0) {
       final dTicks = (txProcEnd.cpuTicks - txProcStart.cpuTicks).clamp(0, 1 << 30);
       final cpuMs = dTicks * 10.0;
       final coresUsed = (cpuMs / cpuSampleWallMs).clamp(0.0, totalCores.toDouble());
       final utilPct = ((coresUsed / totalCores) * 100.0).clamp(0.0, 100.0);
+      cpuCoresUsed = coresUsed;
+      cpuUtilPct = utilPct;
       resParts.add(
         'CPU ${utilPct.toStringAsFixed(0)}%(${coresUsed.toStringAsFixed(1)}/$totalCores)',
       );
@@ -1063,6 +1089,19 @@ class PipelineService {
         recoveredCount: totalRecoveredCount,
         waveCount: totalWaveCount,
         resourceSummary: resParts.join(' · '),
+        cpuUtilPct: cpuUtilPct,
+        cpuCoresUsed: cpuCoresUsed,
+        cpuTotalCores: totalCores,
+        gpuBusyPct: gpuStatus.busyPct,
+        gpuClockMhz: gpuStatus.clockMhz,
+        activeBackend: activeBackend,
+        offloadedLayers: layers,
+        charsPerSec: (llama.lastTokensPerSec != null && llama.lastTokensPerSec! > 0)
+            ? llama.lastTokensPerSec
+            : null,
+        ramAnonMb: memStatus.anonMb,
+        ramRssMb: memStatus.rssMb,
+        usedStreaming: usedStreamingPipeline,
       ),
     );
   }

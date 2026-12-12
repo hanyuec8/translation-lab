@@ -1128,6 +1128,8 @@ class LlamaJaKoEngine {
   LlamaBackend get backendOverride => _backendOverride;
   LlamaTier? get tierOverride => _tierOverride;
 
+  Future<void> ensureSettingsLoaded() => _ensureSettingsLoaded();
+
   Future<Directory> _getBaseDir() async {
     final provider = _baseDirProvider;
     if (provider != null) {

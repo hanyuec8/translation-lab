@@ -13,7 +13,7 @@ import 'model_manager_sheet.dart';
 import 'real_reader_test_page.dart';
 
 /// 패치 수정 시마다 +1 증가 (좌상단 AppBar 표시용)
-const int kLabPatchVersion = 30;
+const int kLabPatchVersion = 31;
 
 class LabHomeScreen extends StatefulWidget {
   const LabHomeScreen({super.key});
@@ -35,7 +35,23 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
   void initState() {
     super.initState();
     Mt5JaKoNmtEngine.instance.warmUp();
-    _runSample(0);
+    unawaited(_syncPresetAndRunInitial());
+  }
+
+  Future<void> _syncPresetAndRunInitial() async {
+    final llama = LlamaJaKoEngine.instance;
+    await llama.ensureSettingsLoaded();
+    if (!mounted) return;
+    final tier = llama.tierOverride;
+    final backend = llama.backendOverride;
+    final syncedPreset = switch ((tier, backend)) {
+      (LlamaTier.tier2, LlamaBackend.cpu) => 'qwen3_cpu',
+      (LlamaTier.tier2, _) => 'qwen3_npu',
+      (_, LlamaBackend.cpu) => 'hy_cpu',
+      _ => 'hy_npu',
+    };
+    setState(() => _runtimePreset = syncedPreset);
+    await _runSample(0);
   }
 
   Future<void> _applyRuntimePreset(String preset) async {
