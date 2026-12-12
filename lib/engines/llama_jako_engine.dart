@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -1214,6 +1215,42 @@ class LlamaJaKoEngine {
   }
 
   final Map<String, ({int mtimeMs, int sizeBytes, LlamaModelManifest manifest})> _manifestCache = {};
+  final Set<String> _draftSyncedDirs = <String>{};
+
+  static const String _bundledTier1DraftFilename = 'hy-mt1.5-draft-60m-q4_0.gguf';
+  static const String _bundledTier1DraftAssetPath = 'assets/models/$_bundledTier1DraftFilename';
+
+  Future<void> _ensureBundledDraftInstalled(LlamaTier tier, String modelDirPath) async {
+    if (tier != LlamaTier.tier1) return;
+    if (_baseDirProvider != null) return;
+    if (_draftSyncedDirs.contains(modelDirPath)) return;
+
+    final targetFile = File('$modelDirPath/$_bundledTier1DraftFilename');
+    try {
+      if (await targetFile.exists() && await targetFile.length() > 10 * 1024 * 1024) {
+        _draftSyncedDirs.add(modelDirPath);
+        return;
+      }
+      final data = await rootBundle.load(_bundledTier1DraftAssetPath);
+      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      final dir = Directory(modelDirPath);
+      if (!await dir.exists()) {
+        await dir.create(recursive: true);
+      }
+      final partFile = File('${targetFile.path}.part');
+      await partFile.writeAsBytes(bytes, flush: true);
+      if (await targetFile.exists()) {
+        await targetFile.delete();
+      }
+      await partFile.rename(targetFile.path);
+      _draftSyncedDirs.add(modelDirPath);
+      debugPrint(
+        '[LlamaJaKoEngine] bundled draft installed -> ${targetFile.path} (${(bytes.length / (1024 * 1024)).toStringAsFixed(2)} MB)',
+      );
+    } catch (e) {
+      debugPrint('[LlamaJaKoEngine] bundled draft skipped/unavailable: $e');
+    }
+  }
 
   Future<LlamaModelManifest?> _readManifestCached(File manifestFile) async {
     try {
@@ -1608,6 +1645,7 @@ class LlamaJaKoEngine {
     }
 
     try {
+      await _ensureBundledDraftInstalled(tier, info.dirPath);
       final chunks = LlamaBatchCodec.chunkLines(
         lines,
         maxBatchLines: manifest.maxBatchLines,
