@@ -178,6 +178,7 @@ class _ModelManagerSheetBodyState extends State<ModelManagerSheetBody> {
     try {
       await _llama.downloadFromManifestUrl(
         manifestUrl: manifestUrl,
+        fallbackManifestUrl: spec.fallbackManifestUrl,
         onProgress: (p) {
           if (!mounted) return;
           setState(() {

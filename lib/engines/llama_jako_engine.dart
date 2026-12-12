@@ -306,6 +306,7 @@ class LlamaCatalogSpec {
   final String defaultQuantType;
   final int estimatedSizeBytes;
   final String? defaultManifestUrl;
+  final String? fallbackManifestUrl;
 
   const LlamaCatalogSpec({
     required this.tier,
@@ -317,6 +318,7 @@ class LlamaCatalogSpec {
     required this.defaultQuantType,
     required this.estimatedSizeBytes,
     this.defaultManifestUrl,
+    this.fallbackManifestUrl,
   });
 
   static const LlamaCatalogSpec tier1 = LlamaCatalogSpec(
@@ -329,6 +331,8 @@ class LlamaCatalogSpec {
     defaultQuantType: 'Q4_0',
     estimatedSizeBytes: 953261792,
     defaultManifestUrl:
+        'https://github.com/hanyuec8/translation-lab/releases/download/models-v1/tier1_model_manifest.json',
+    fallbackManifestUrl:
         'https://huggingface.co/hanyuec8/violet-translate-model/resolve/main/tier1/model_manifest.json',
   );
 
@@ -342,6 +346,8 @@ class LlamaCatalogSpec {
     defaultQuantType: 'Q4_0',
     estimatedSizeBytes: 276695968,
     defaultManifestUrl:
+        'https://github.com/hanyuec8/translation-lab/releases/download/models-v1/tier2_model_manifest.json',
+    fallbackManifestUrl:
         'https://huggingface.co/hanyuec8/violet-translate-model/resolve/main/tier2/model_manifest.json',
   );
 
@@ -1330,6 +1336,33 @@ class LlamaJaKoEngine {
   }
 
   Future<LlamaModelManifest> downloadFromManifestUrl({
+    required String manifestUrl,
+    String? fallbackManifestUrl,
+    String? ggufUrlOverride,
+    void Function(LlamaDownloadProgress progress)? onProgress,
+  }) async {
+    try {
+      return await _downloadFromSingleManifestUrl(
+        manifestUrl: manifestUrl,
+        ggufUrlOverride: ggufUrlOverride,
+        onProgress: onProgress,
+      );
+    } on InsufficientDiskSpaceException {
+      rethrow;
+    } catch (_) {
+      final fb = fallbackManifestUrl?.trim();
+      if (fb == null || fb.isEmpty || fb == manifestUrl.trim()) {
+        rethrow;
+      }
+      return _downloadFromSingleManifestUrl(
+        manifestUrl: fb,
+        ggufUrlOverride: ggufUrlOverride,
+        onProgress: onProgress,
+      );
+    }
+  }
+
+  Future<LlamaModelManifest> _downloadFromSingleManifestUrl({
     required String manifestUrl,
     String? ggufUrlOverride,
     void Function(LlamaDownloadProgress progress)? onProgress,
